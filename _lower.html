@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تثبيت التطبيقات على الآيفون بدون كمبيوتر — دليل عربي (rootshell + BariStore)</title>
+<meta name="description" content="دليل عربي محدّث: تثبيت وتوقيع وتجديد تطبيقات iOS على الجهاز نفسه باستخدام rootshell وBariStore — بدون كمبيوتر وبدون جيلبريك.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0f1e">
+<meta property="og:title" content="تثبيت التطبيقات على الآيفون بدون كمبيوتر — دليل عربي">
+<meta property="og:description" content="الطريقة الجديدة بعد سحب Open Minis: BariStore داخل rootshell. خطوات عربية كاملة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c8cff'/%3E%3Cpath d='M20 16h24v12c0 8-5.4 14-12 14s-12-6-12-14z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M32 42v8' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#0a0f1e;
+  --bg-2:#0d1426;
+  --card:#131a2e;
+  --card-2:#18213a;
+  --text:#eef1f8;
+  --muted:#9aa3b8;
+  --line:#263052;
+  --accent:#7c95ff;
+  --accent-2:#9b8bff;
+  --brand:#15337f;
+  --brand-2:#0a1b4d;
+  --good:#37c07a;
+  --warn:#ffc861;
+  --danger:#ff7a7a;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 34px rgba(0,0,0,.28);
+  --radius:18px;
+  --radius-sm:12px;
+  --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f6fc;
+    --bg-2:#eef1f9;
+    --card:#ffffff;
+    --card-2:#f7f9ff;
+    --text:#0e1525;
+    --muted:#5b657a;
+    --line:#e2e7f2;
+    --accent:#2a55c6;
+    --accent-2:#5b46c9;
+    --brand:#15337f;
+    --brand-2:#0a1b4d;
+    --shadow:0 1px 2px rgba(10,27,77,.06), 0 10px 30px rgba(10,27,77,.08);
+    color-scheme:light;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:17px/1.75 system-ui, -apple-system, "SF Arabic", "Segoe UI", "Noto Kufi Arabic", Tahoma, sans-serif;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:0}
+h1,h2,h3{line-height:1.25; letter-spacing:-.01em; margin:0}
+h2{font-size:clamp(23px,3.6vw,31px); margin-bottom:8px}
+h3{font-size:18px}
+img,svg{max-width:100%}
+.wrap{max-width:1060px; margin-inline:auto; padding-inline:18px}
+section{padding-block-start:54px; scroll-margin-block-start:76px}
+.skip{position:absolute; inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:12px; top:12px; background:var(--card); color:var(--text); padding:10px 14px; border-radius:10px; z-index:99}
+
+/* ---------- top bar ---------- */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-block-end:1px solid var(--line);
+}
+.nav-in{display:flex; align-items:center; gap:12px; min-height:58px}
+.brand{display:flex; align-items:center; gap:9px; font-weight:800; color:var(--text); font-size:17px}
+.brand:hover{text-decoration:none}
+.brand .mark{width:30px; height:30px; flex:none}
+.nav .grow{flex:1}
+.nav a.lnk{color:var(--muted); font-size:14.5px; font-weight:600; padding:8px 10px; border-radius:9px}
+.nav a.lnk:hover{color:var(--text); background:var(--card); text-decoration:none}
+.nav .gh{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); padding:7px 12px; border-radius:10px; font-size:14px; color:var(--text)}
+.nav .gh:hover{background:var(--card); text-decoration:none}
+@media (max-width:720px){ .nav a.lnk{display:none} }
+
+/* ---------- status banner ---------- */
+.notice{
+  background:linear-gradient(90deg, rgba(255,200,97,.16), rgba(255,200,97,.06));
+  border-block-end:1px solid rgba(255,200,97,.35);
+  color:var(--text);
+  font-size:15px; line-height:1.7;
+  padding-block:11px;
+}
+.notice.ok{
+  background:linear-gradient(90deg, rgba(55,192,122,.18), rgba(55,192,122,.05));
+  border-block-end-color:rgba(55,192,122,.4);
+}
+.notice b{color:var(--warn)}
+.notice.ok b{color:var(--good)}
+.notice .row{display:flex; gap:10px; align-items:flex-start}
+.notice .ico{flex:none; margin-block-start:3px}
+.notice a{font-weight:800}
+
+/* ---------- hero ---------- */
+.hero{
+  color:#fff;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(124,149,255,.30), transparent 62%),
+    radial-gradient(90% 70% at 5% 10%, rgba(155,139,255,.22), transparent 60%),
+    linear-gradient(160deg, var(--brand), var(--brand-2));
+  padding-block:clamp(34px,6vw,64px) clamp(30px,5vw,54px);
+  overflow:hidden;
+}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:34px; align-items:center}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:26px} }
+.hero .eyebrow{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:13px; font-weight:700; letter-spacing:.02em;
+  background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.2);
+  padding:5px 11px; border-radius:999px; margin-bottom:16px;
+}
+.hero h1{font-size:clamp(30px,5.3vw,50px); line-height:1.18; letter-spacing:-.02em}
+.hero h1 .hl{
+  background:linear-gradient(transparent 62%, rgba(124,149,255,.5) 62%);
+  padding-inline:3px; border-radius:3px;
+}
+.hero .sub{font-size:clamp(16px,2.1vw,19px); color:rgba(255,255,255,.86); margin-block:16px 24px; max-width:56ch}
+.meta{font-size:13.5px; color:rgba(255,255,255,.66); margin-block-start:16px}
+.cta{display:flex; gap:10px; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 20px; border-radius:13px; font-weight:750; font-size:15.5px;
+  border:1px solid transparent; cursor:pointer;
+}
+.btn:hover{text-decoration:none; filter:brightness(1.06)}
+.btn-primary{background:#fff; color:#12235c}
+.btn-ghost{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.26)}
+.btn-sm{padding:8px 13px; font-size:13.5px; border-radius:10px}
+
+/* terminal mock */
+.term{
+  background:#070b16; border:1px solid rgba(255,255,255,.14);
+  border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.5);
+  overflow:hidden; direction:ltr; text-align:left;
+  font-family:var(--mono); font-size:13px; line-height:1.7;
+}
+.term .bar{display:flex; align-items:center; gap:6px; padding:9px 12px; background:rgba(255,255,255,.05); border-block-end:1px solid rgba(255,255,255,.1)}
+.term .dot{width:10px; height:10px; border-radius:50%}
+.term .t{color:#8c97b5; font-size:11.5px; margin-inline-start:6px; font-family:system-ui, sans-serif}
+.term .body{padding:14px 14px 18px; color:#dbe3ff; white-space:pre-wrap; word-break:break-all}
+.term .p{color:#5fdc9a}
+.term .c{color:#9fb4ff}
+.term .ok{color:#5fdc9a}
+.term .dim{color:#7c88a8}
+.cursor{display:inline-block; width:8px; height:15px; background:#9fb4ff; vertical-align:-2px; animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- cards / needs ---------- */
+.need{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-block-start:22px}
+@media (max-width:820px){ .need{grid-template-columns:repeat(2,1fr)} }
+.need > div{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:14px 15px; box-shadow:var(--shadow); font-size:15px; font-weight:650;
+}
+.need b{display:block; font-size:12.5px; color:var(--muted); font-weight:700; margin-block-end:2px; letter-spacing:.01em}
+.need small{display:block; font-weight:500; color:var(--muted); font-size:13px; margin-block-start:4px; line-height:1.55}
+
+/* ---------- steps ---------- */
+.steps{display:grid; gap:16px; margin-block-start:26px; counter-reset:s}
+.step{
+  counter-increment:s;
+  display:grid; grid-template-columns:38px 1fr; gap:14px; align-items:start;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:18px 18px 20px; box-shadow:var(--shadow);
+}
+.step::before{
+  content:counter(s);
+  grid-column:1; width:38px; height:38px; border-radius:50%;
+  display:grid; place-items:center;
+  background:linear-gradient(140deg, var(--accent), var(--accent-2));
+  color:#0a0f1e; font-weight:900; font-size:16px;
+  margin-block-start:2px;
+}
+.step > .body{grid-column:2; min-width:0}
+.step h3{font-size:17.5px; margin-block-end:6px}
+.step p{color:var(--muted); font-size:15.5px}
+.step ul{margin:10px 0 0; padding-inline-start:20px; color:var(--muted); font-size:15.5px}
+.step li{margin-block:5px}
+.step li::marker{color:var(--accent)}
+.kbd{
+  display:inline-block; direction:ltr;
+  background:var(--card-2); border:1px solid var(--line); border-block-end-width:2px;
+  border-radius:7px; padding:1px 7px; font-size:13px; font-weight:700;
+  color:var(--text); white-space:nowrap;
+}
+.path{color:var(--text); font-weight:700}
+
+/* ---------- command box ---------- */
+.cmd{
+  margin-block-start:12px;
+  display:flex; align-items:stretch; gap:0;
+  background:#070b16; border:1px solid rgba(255,255,255,.14);
+  border-radius:12px; overflow:hidden;
+}
+.cmd code{
+  flex:1; min-width:0; direction:ltr; text-align:left;
+  font-family:var(--mono); font-size:12.9px; line-height:1.6;
+  color:#dfe6ff; padding:12px 14px;
+  overflow-x:auto; white-space:nowrap;
+}
+.cmd .copy{
+  flex:none; border:0; border-inline-start:1px solid rgba(255,255,255,.12);
+  background:rgba(124,149,255,.16); color:#cdd8ff;
+  padding:0 14px; font:700 13px system-ui, sans-serif; cursor:pointer; white-space:nowrap;
+}
+.cmd .copy:hover{background:rgba(124,149,255,.3)}
+.cmd .copy.done{background:rgba(55,192,122,.25); color:#a8f0c9}
+
+/* ---------- details ---------- */
+details.box{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  box-shadow:var(--shadow); margin-block-start:12px; overflow:hidden;
+}
+details.box > summary{
+  cursor:pointer; list-style:none; padding:13px 16px;
+  font-weight:750; font-size:15.5px; display:flex; align-items:center; gap:9px;
+}
+details.box > summary::-webkit-details-marker{display:none}
+details.box > summary::after{
+  content:"+"; margin-inline-start:auto; flex:none;
+  width:22px; height:22px; border-radius:7px;
+  display:grid; place-items:center;
+  color:var(--muted); background:var(--card-2); border:1px solid var(--line);
+  font:800 16px/1 system-ui, sans-serif;
+  transition:transform .18s ease;
+}
+details.box[open] > summary::after{content:"−"}
+details.box > summary:hover{background:var(--card-2)}
+details.box .inner{padding:2px 16px 16px; color:var(--muted); font-size:15px}
+details.box .inner p + p{margin-block-start:9px}
+details.box .inner strong{color:var(--text)}
+
+/* ---------- install choices ---------- */
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-block-start:22px}
+@media (max-width:900px){ .grid3{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:600px){ .grid3{grid-template-columns:1fr} }
+.pick{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:17px; box-shadow:var(--shadow);
+}
+.pick h3{font-size:16.5px; margin-block-end:5px}
+.pick p{color:var(--muted); font-size:14.5px; line-height:1.65}
+.tag{
+  display:inline-block; vertical-align:middle; margin-inline-start:4px;
+  font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;
+  background:rgba(124,149,255,.16); color:var(--accent); border:1px solid rgba(124,149,255,.3);
+}
+.tag.good{background:rgba(55,192,122,.14); color:var(--good); border-color:rgba(55,192,122,.32)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto; margin-block-start:20px; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; min-width:520px; background:var(--card); font-size:15px}
+th,td{padding:12px 15px; text-align:start; border-block-end:1px solid var(--line)}
+th{font-size:13px; color:var(--muted); font-weight:800; background:var(--card-2)}
+tbody tr:last-child td{border-block-end:0}
+td:first-child{direction:ltr; text-align:start; font-family:var(--mono); font-size:13.5px}
+.ok{color:var(--good); font-weight:800}
+.warn{color:var(--warn); font-weight:800}
+.no{color:var(--danger); font-weight:800}
+
+/* ---------- panels ---------- */
+.panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:var(--shadow); margin-block-start:16px}
+.panel.safe{border-color:rgba(55,192,122,.32); background:linear-gradient(180deg, rgba(55,192,122,.06), transparent 70%), var(--card)}
+.panel.danger{border-color:rgba(255,122,122,.34); background:linear-gradient(180deg, rgba(255,122,122,.07), transparent 70%), var(--card)}
+.panel h3{margin-block-end:8px; display:flex; align-items:center; gap:8px}
+.panel ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted); font-size:15.3px}
+.panel li{margin-block:6px}
+.panel li::marker{color:var(--accent)}
+.panel.danger li::marker{color:var(--danger)}
+.panel .note{font-size:14px; color:var(--muted); margin-block-start:10px}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none; margin:22px 0 0; padding:0; position:relative}
+.timeline::before{
+  content:""; position:absolute; inset-inline-start:9px; inset-block:6px;
+  width:2px; background:var(--line);
+}
+.timeline li{position:relative; padding-inline-start:34px; margin-block-end:16px}
+.timeline li::before{
+  content:""; position:absolute; inset-inline-start:2px; inset-block-start:7px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--card); border:3px solid var(--accent);
+}
+.timeline li.done::before{background:var(--accent)}
+.timeline .when{display:block; font-size:12.5px; color:var(--muted); font-weight:800; letter-spacing:.02em}
+.timeline .what{display:block; font-size:15.3px; color:var(--text)}
+.timeline .what span{color:var(--muted)}
+
+/* ---------- compare ---------- */
+.cmp{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-block-start:18px}
+@media (max-width:760px){ .cmp{grid-template-columns:1fr} }
+.cmp > div{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:var(--shadow)}
+.cmp h3{font-size:16.5px; margin-block-end:2px}
+.cmp .src{font-size:12.5px; color:var(--muted); font-family:var(--mono); direction:ltr; text-align:right; display:block; margin-block-end:10px}
+.cmp ul{margin:8px 0 0; padding-inline-start:19px; font-size:14.8px; color:var(--muted)}
+.cmp li{margin-block:5px}
+
+/* ---------- FAQ ---------- */
+.faq{margin-block-start:18px}
+.faq details{background:var(--card); border:1px solid var(--line); border-radius:13px; margin-block-end:9px; box-shadow:var(--shadow)}
+.faq summary{cursor:pointer; padding:13px 16px; font-weight:700; font-size:15.4px; list-style:none; display:flex; gap:8px; align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"؟"; color:var(--accent); font-weight:900}
+.faq .a{padding:0 16px 14px 16px; color:var(--muted); font-size:15px}
+
+/* ---------- footer ---------- */
+footer{margin-block-start:64px; border-block-start:1px solid var(--line); background:var(--bg-2); padding-block:30px 38px}
+.foot{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:flex-start}
+footer .about{max-width:56ch; font-size:14px; color:var(--muted); line-height:1.8}
+footer .about strong{color:var(--text)}
+footer nav{display:flex; flex-wrap:wrap; gap:14px; font-size:14px}
+footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opacity:.85}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed; inset-inline:0; inset-block-end:26px; margin-inline:auto;
+  width:max-content; max-width:90vw;
+  background:#0d1426; color:#eef1f8; border:1px solid var(--line);
+  padding:10px 16px; border-radius:12px; font-size:14px; font-weight:700;
+  box-shadow:0 14px 40px rgba(0,0,0,.4);
+  opacity:0; transform:translateY(10px); pointer-events:none; transition:.22s ease; z-index:100;
+}
+#toast.show{opacity:1; transform:none}
+
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+  *{transition:none!important}
+}
+</style>
+<style>#need,#steps,.hero{display:none!important}</style></head>
+<body>
+<a class="skip" href="#steps">تخطَّ إلى الخطوات</a>
+
+<!-- ===== nav ===== -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="url(#g)"/>
+        <path d="M20 16h24v12c0 8-5.4 14-12 14s-12-6-12-14z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M32 42v8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#7c95ff"/><stop offset="1" stop-color="#9b8bff"/>
+        </linearGradient></defs>
+      </svg>
+      توقيع بلا كمبيوتر
+    </a>
+    <span class="grow"></span>
+    <a class="lnk" href="#steps">الخطوات</a>
+    <a class="lnk" href="#what">ماذا يفعل</a>
+    <a class="lnk" href="#change">ما تغيّر</a>
+    <a class="lnk" href="#faq">أسئلة</a>
+    <a class="gh" href="https://github.com/barismd/BariStore" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<!-- ===== status ===== -->
+<div class="notice ok" role="status">
+  <div class="wrap row">
+    <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m4 12.5 5 5L20 6.5"/>
+    </svg>
+    <p><b>تحديث:</b> الطريقة <strong>عادت للعمل</strong> — بعد سحب أبل لـ Open Minis، انتقل BariStore إلى تطبيق
+    <strong>rootshell</strong>. نسخة <strong>1.2.0</strong> (٢٨ نوفمبر ٢٠٢٦) هي أول نسخة تشتغل بهذه الطريقة.
+    <a href="#change">ما الذي تغيّر؟</a></p>
+  </div>
+</div>
+
+<!-- ===== hero ===== -->
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">دليل عربي · نسخة غير رسمية</span>
+      <h1>ثبّت التطبيقات على <span class="hl">الآيفون نفسه</span><br>بدون كمبيوتر</h1>
+      <p class="sub">
+        توقيع وتثبيت وتجديد تطبيقات iOS على الجهاز، بحساب Apple ID مجاني —
+        بدون ماك أو ويندوز، وبدون جيلبريك. هذه هي الطريقة الجديدة: <strong>BariStore</strong> داخل <strong>rootshell</strong>.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#steps">ابدأ الخطوات</a>
+        <a class="btn btn-ghost" href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">المصدر الرسمي ↗</a>
+      </div>
+      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.2.0</strong> + <strong>rootshell 1.0.16-178+</strong> · آخر مراجعة: ٢٩ نوفمبر ٢٠٢٦</p>
+    </div>
+
+    <div class="term" aria-hidden="true">
+      <div class="bar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span class="t">rootshell — local shell</span>
+      </div>
+      <div class="body"><span class="dim">root@iphone ~ %</span> <span class="c">sh -c "$(curl -fsSL</span>
+<span class="c">https://barismd.github.io/</span>
+<span class="c">BariStore/install.sh)"</span>
+
+<span class="dim">Downloading BariStore…</span>
+<span class="ok">✓ installed ~/bin/baristore.wasm</span>
+<span class="dim">opening the store in Safari…</span>
+<span class="p">» Pair with BariStore</span>
+<span class="cursor"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== requirements ===== -->
+<section id="need" class="wrap">
+  <div class="need">
+    <div><b>النظام</b>iOS 27 أو أحدث<small>بدون كمبيوتر نهائياً</small></div>
+    <div><b>التطبيقات</b>rootshell + LocalDevVPN<small>مجانيان من App Store</small></div>
+    <div><b>الحساب</b>Apple ID فرعي<small>مُفضّل ألا يكون حسابك الأساسي</small></div>
+    <div><b>الشبكة</b>Wi-Fi + وضع المطوّر<small>الواي فاي مطلوب في البداية</small></div>
+  </div>
+</section>
+
+<!-- ===== steps ===== -->
+<section id="steps" class="wrap">
+  <h2>الخطوات</h2>
+  <p style="color:var(--muted); max-width:70ch">
+    اتبعها بالترتيب. أكثر سببين للفشل: نسيان إعدادات rootshell، أو استخدام أمر قديم من Minis.
+  </p>
+
+  <div class="steps">
+
+    <article class="step">
+      <div class="body">
+        <h3>نزّل التطبيقين</h3>
+        <p>كلاهما مجاني على App Store. لا تنزّل نسخاً من مواقع أخرى.</p>
+        <ul>
+          <li><strong>rootshell</strong> — طرفية تشغّل BariStore. النسخة <strong>1.0.16-178</strong> أو أحدث.</li>
+          <li><strong>LocalDevVPN</strong> — نفق محلي يعيد الآيفون إلى نفسه، وهو ما يستبدل الكمبيوتر.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>فعّل وضع المطوّر</h3>
+        <p>الإعدادات › الخصوصية والأمان › <span class="path">وضع المطوّر</span> › فعّله › أعد تشغيل الجهاز › أكّد بعد فتح القفل.</p>
+        <p style="margin-block-start:6px">إذا لم يكن الخيار موجوداً أصلاً، لا تتوقف: أكمل الخطوات، وسيظهر تلقائياً بعد أن يبدأ BariStore الاقتران (الخطوة ٦).</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>اضبط rootshell (أربعة أشياء)</h3>
+        <ul>
+          <li><strong>Settings › General › Location Diary Mode</strong> → تشغيل. يُبقي BariStore يعمل أثناء تنقّلك بين Safari والإعدادات.</li>
+          <li><strong>Settings › General › Terminal Notifications</strong> → تشغيل. رمز الاقتران يصلك كإشعار.</li>
+          <li><strong>Settings › Terminal › Open Links from Programs</strong> → تشغيل. يفتح المتجر في Safari تلقائياً.</li>
+          <li><strong>الشبكة المحلية</strong> → اضغط <strong>Allow</strong> عند أول طلب.</li>
+        </ul>
+        <details class="box">
+          <summary>رفضت السماح بالشبكة المحلية؟</summary>
+          <div class="inner">
+            <p>افتح الإعدادات › الخصوصية والأمان › <strong>الشبكة المحلية</strong> › فعّل المفتاح أمام <strong>rootshell</strong>، ثم أعد تشغيل rootshell.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>شغّل LocalDevVPN</h3>
+        <p>على Wi-Fi، افتح النفق واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>نفّذ سطر التثبيت</h3>
+        <p>في تبويب rootshell، الصق هذا السطر واضغط Return:</p>
+        <div class="cmd">
+          <code>sh -c "$(curl -fsSL https://barismd.github.io/BariStore/install.sh)"</code>
+          <button class="copy" type="button">نسخ</button>
+        </div>
+        <p style="margin-block-start:8px">يطبع نفس التعليمات، ثم يفتح المتجر في Safari.</p>
+        <details class="box">
+          <summary>لماذا <span class="kbd">sh -c</span> وليس <span class="kbd">wget … | sh</span>؟</summary>
+          <div class="inner">
+            <p>شل rootshell لا يدعم تمرير مخرجات برنامج إلى آخر بالأنابيب، ولا <span class="kbd">curl … | sh</span>. هذا الشكل هو المدعوم رسمياً.</p>
+            <p>أمر <span class="kbd">wget -qO- … | sh</span> القديم يخص Open Minis فقط، ولن يعمل هنا (وإن شغّلته فسيعطيك نسخة Minis القديمة إن وُجد مجلد Minis).</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>اقترن الجهاز</h3>
+        <p>في صفحة BariStore التي فُتحت في Safari:</p>
+        <ul>
+          <li>اضغط <strong>Start pairing</strong>.</li>
+          <li>الإعدادات › الخصوصية والأمان › وضع المطوّر › اسحب للأسفل › <strong>Pair with BariStore</strong>.</li>
+          <li>أدخل رمز قفل الجهاز، ثم الرمز السداسي الذي يصلك كإشعار ويظهر في الصفحة.</li>
+          <li>ارجع إلى Safari وأكمل.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>سجّل الدخول بحساب Apple ID</h3>
+        <p>أدخل البريد وكلمة المرور ورمز التحقق. كلمة المرور لا تُحفظ: تتحول على الجهاز إلى إثبات لمرة واحدة.</p>
+        <p style="margin-block-start:6px">عند النجاح تُنزَّل الحزمة وتُوقَّع بحسابك وتُثبَّت — كل ذلك على الآيفون.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>اختر تطبيقاتك</h3>
+        <p>من المتجر: تصفّح <strong>Featured</strong>، أو أضف ملف IPA من تطبيق الملفات، أو أضف مصدر تطبيقات، أو أرسل تطبيقاً مباشرة إلى <strong>LiveContainer</strong>، أو شغّل <strong>JIT</strong> بضغطة.</p>
+        <p style="margin-block-start:6px">التطبيقات تُجدَّد من <strong>My Apps</strong> › Refresh all، والتحديثات من قسم Updates.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>بعد اليوم</h3>
+        <p>اكتب في rootshell:</p>
+        <div class="cmd">
+          <code>baristore</code>
+          <button class="copy" type="button">نسخ</button>
+        </div>
+        <p style="margin-block-start:8px">وللتحديث: <span class="kbd">baristore update</span> — ولمشاركة سجل المشكلة: <span class="kbd">baristore log</span>.</p>
+        <details class="box">
+          <summary>اختصار على الشاشة الرئيسية (اختياري)</summary>
+          <div class="inner">
+            <p><strong>١.</strong> في rootshell: Profiles › <strong>+</strong> › Protocol: <strong>Local Shell</strong> › Name: BariStore › Startup Command: <span class="kbd">baristore</span> › Save.</p>
+            <p><strong>٢.</strong> في تطبيق Shortcuts: إجراء <strong>Open Connection Profile</strong> › اختر BariStore › سمِّه BariStore › ⓘ › <strong>Add to Home Screen</strong>.</p>
+            <p>ملاحظة: rootshell يفتح تبويباً جديداً كل مرة؛ إذا كان BariStore يعمل أصلاً، أغلق التبويب الزائد.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== what it does ===== -->
+<section id="what" class="wrap">
+  <h2>ماذا يفعل BariStore؟</h2>
+  <div class="grid3">
+    <div class="pick">
+      <h3>متجر ومصادر <span class="tag good">الاستخدام اليومي</span></h3>
+      <p>واجهة Featured، بحث وتصنيفات، إضافة مصادر بصيغة AltStore، وتحديثات بضغطة لكل تطبيق.</p>
+    </div>
+    <div class="pick">
+      <h3>لا يحتل خانة</h3>
+      <p>يعمل داخل rootshell، فلا يُحسب من حدّ الثلاثة تطبيقات. الثلاث خانات كلها لك.</p>
+    </div>
+    <div class="pick">
+      <h3>تجديد سريع</h3>
+      <p>التجديد يمدّد الشهادات فقط — بلا تنزيل أو توقيع أو رفع من جديد.</p>
+    </div>
+    <div class="pick">
+      <h3>JIT بضغطة</h3>
+      <p>تشغيل المحاكيات والتطبيقات التي تحتاج JIT من داخل المتجر مباشرة.</p>
+    </div>
+    <div class="pick">
+      <h3>LiveContainer</h3>
+      <p>أرسل أي تطبيق أو IPA إلى LiveContainer، فيعمل داخل حاوية واحدة مع تطبيقات أخرى.</p>
+    </div>
+    <div class="pick">
+      <h3>أيقوناتك وApp IDs</h3>
+      <p>أي صورة كأيقونة، App ID مخصص، إدارة الإضافات، وIncreased Memory Limit.</p>
+    </div>
+    <div class="pick">
+      <h3>شهادة بين جهازين</h3>
+      <p>صدّر الشهادة من الآيفون واستوردها في الآيباد (أو العكس) بنفس الحساب.</p>
+    </div>
+    <div class="pick">
+      <h3>متوافق مع الأدوات</h3>
+      <p>يسلّم ملف الاقتران والشهادة لـ SideStore وAltStore وLiveContainer وStikDebug.</p>
+    </div>
+    <div class="pick">
+      <h3>بلا سيرفر</h3>
+      <p>لا حسابات ولا تحليلات. الصفحة تُخدم على الجهاز نفسه بعنوان عشوائي لا يعرفه غيرك.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== change ===== -->
+<section id="change" class="wrap">
+  <h2>ما الذي تغيّر؟</h2>
+  <p style="color:var(--muted); max-width:70ch">
+    الطريقة التي انتشرت في نوفمبر كانت تعتمد على Open Minis. أبل سحبته، ثم انتقل المشروع إلى rootshell خلال يوم.
+  </p>
+  <ul class="timeline">
+    <li class="done">
+      <span class="when">١٤ نوفمبر ٢٠٢٦</span>
+      <span class="what">Open Minis 1.16 يضيف الاقتران الذاتي <span>— صار الآيفون يقترن بنفسه بلا كمبيوتر.</span></span>
+    </li>
+    <li class="done">
+      <span class="when">٢٧ نوفمبر ٢٠٢٦</span>
+      <span class="what">أبل تسحب Open Minis من App Store <span>— وتوقف المسار القديم للأجهزة الجديدة.</span></span>
+    </li>
+    <li class="done">
+      <span class="when">٢٨ نوفمبر ٢٠٢٦</span>
+      <span class="what">BariStore 1.2.0 ينتقل إلى rootshell <span>— نسخة WebAssembly تشتغل داخل تبويب، والطريقة تعود للعمل.</span></span>
+    </li>
+  </ul>
+
+  <div class="cmp">
+    <div>
+      <h3>BariStore <span class="tag good">الحالي</span></h3>
+      <span class="src">barismd.github.io/BariStore</span>
+      <ul>
+        <li>متجر كامل يعمل داخل rootshell — لا يحتاج Open Minis.</li>
+        <li>لا يحتل أي خانة من الثلاث.</li>
+        <li>نسخة 1.2.0 عمرها يوم واحد: جديدة وقوية، لكن أقل تجربة.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>SideInstaller <span class="tag">الطريقة القديمة</span></h3>
+      <span class="src">sideinstaller.net</span>
+      <ul>
+        <li>مُثبِّت عبر Open Minis، ثم SideStore/LiveContainer/AltStore.</li>
+        <li>يعمل فقط إذا كان Open Minis مثبَّتاً على جهازك من قبل.</li>
+        <li>أكثر نضجاً، لكن مساره مغلق للأجهزة الجديدة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="box" style="margin-block-start:16px">
+    <summary>عندي Open Minis مثبَّت — هل أستخدم SideInstaller؟</summary>
+    <div class="inner">
+      <p>نعم، يبقى خياراً ممتازاً وأكثر نضجاً. في Open Minis › Shell Terminal نفّذ:</p>
+      <div class="cmd">
+        <code>wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh</code>
+        <button class="copy" type="button">نسخ</button>
+      </div>
+      <p style="margin-block-start:10px">ويبقى شرط وضع المطوّر وصلاحية الموقع «دائماً» وLocalDevVPN. أما إن لم يكن Minis مثبَّتاً، فلا يمكن تثبيته الآن — استخدم BariStore.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ===== limits ===== -->
+<section id="limits" class="wrap">
+  <h2>الحدود التي تفرضها أبل</h2>
+  <p style="color:var(--muted); max-width:70ch">هذه ليست حدود الأدوات، بل قيود حساب Apple ID المجاني. اعرفها قبل أن تبدأ.</p>
+  <div class="panel">
+    <ul>
+      <li><strong>٧ أيام</strong> لكل شهادة — التطبيقات تتوقف عن الفتح بعدها حتى تُجدَّد.</li>
+      <li><strong>٣ تطبيقات</strong> موقّعة في وقت واحد. BariStore لا يُحسب، وLiveContainer يخفف الحد أكثر.</li>
+      <li><strong>١٠ App IDs</strong> كل ٧ أيام — كل إضافة (Extension) تستهلك واحداً.</li>
+      <li><strong>التجديد التلقائي</strong> يحتاج اتصال شبكة دورياً، وليس إعفاءً دائماً من التوقيع.</li>
+      <li><strong>حساب مطوّر مدفوع</strong> يُلغي هذه الحدود (سنة كاملة لكل توقيع).</li>
+    </ul>
+    <p class="note">تذكير: iOS يشغّل VPN واحداً فقط؛ أثناء الاقتران والتثبيت يجب أن يكون LocalDevVPN هو المتصل.</p>
+  </div>
+</section>
+
+<!-- ===== safety ===== -->
+<section id="safety" class="wrap">
+  <h2>الأمان قبل كل شي</h2>
+  <div class="panel danger">
+    <h3>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      هذه الأدوات تُدخل بيانات حسابك
+    </h3>
+    <ul>
+      <li><strong>استخدم Apple ID فرعياً</strong> مخصصاً للتوقيع — لا حسابك الأساسي المرتبط ببطاقة بنكية أو صور أو iCloud مهم.</li>
+      <li><strong>BariStore من مصدر واحد:</strong> <span class="kbd">barismd.github.io/BariStore</span> أو مستودع GitHub. أي دومين آخر قد يعطيك نسخة معدّلة تسرق الحساب.</li>
+      <li><strong>لا تثبّت نسخاً معاد توقيعها</strong> من قنوات تلقرام أو ديسكورد — الكود المفتوح يمكن تعديله لسرقة الحساب مع بقاء الشكل نفسه.</li>
+      <li><strong>أمر <span class="kbd">sh -c "$(curl …)"</span> ينفّذ كوداً من الإنترنت.</strong> لا تشغّل أمراً لا تعرف مصدره، وتأكد من الرابط حرفياً.</li>
+      <li><strong>خذ ملفات IPA من المستودعات الأصلية</strong> للمطورين، لا من مواقع إعادة رفع.</li>
+      <li><strong>SideInstaller (الطريقة القديمة):</strong> فقط من <span class="kbd">sideinstaller.net</span>. يوجد موقع مزيّف <span class="kbd">sideinstaller.com</span> يُعتقد أنه يوزّع برامج خبيثة.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="wrap">
+  <h2>أسئلة متكررة</h2>
+  <div class="faq">
+    <details>
+      <summary>هل أحتاج Open Minis؟</summary>
+      <div class="a">لا. الطريقة الحالية تستخدم rootshell فقط. Open Minis مطلوب فقط للطريقة القديمة (SideInstaller) إن كان مثبَّتاً عندك.</div>
+    </details>
+    <details>
+      <summary>هل أحتاج جيلبريك أو كمبيوتر؟</summary>
+      <div class="a">لا. كل شيء على الجهاز: الاقتران والتوقيع والتثبيت. الكمبيوتر مطلوب فقط على أنظمة أقدم من iOS 27 (ملف اقتران مرة واحدة).</div>
+    </details>
+    <details>
+      <summary>لماذا يفتح المتجر في Safari؟</summary>
+      <div class="a">لأن BariStore برنامج WebAssembly يعمل في rootshell، ويعرض واجهته كصفحة محلية على الجهاز. Safari هو النافذة فقط، والصفحة لا تصل للإنترنت.</div>
+    </details>
+    <details>
+      <summary>BariStore يختفي بعد دقائق — مشكلة؟</summary>
+      <div class="a">لا، هذا سلوك مقصود: يخرج بعد ٣ دقائق بلا استخدام. اكتب <span class="kbd">baristore</span> في rootshell ليعود. زر ⏻ يوقفه فوراً.</div>
+    </details>
+    <details>
+      <summary>هل يحتل خانة من حدّ الثلاثة تطبيقات؟</summary>
+      <div class="a">لا. يعمل داخل rootshell (تطبيق من App Store)، فلا يُحسب من خانات حسابك المجاني.</div>
+    </details>
+    <details>
+      <summary>لماذا تنتهي التطبيقات بعد ٧ أيام؟</summary>
+      <div class="a">لأن الشهادة مجانية وتصدر من حساب Apple ID عادي. الحل: التجديد الدوري من My Apps، أو حساب مطوّر مدفوع.</div>
+    </details>
+    <details>
+      <summary>ما الفرق بين BariStore وSideStore؟</summary>
+      <div class="a">SideStore متجر منفصل يُثبَّت على الشاشة ويحتل خانة، ويحتاج مُثبِّتاً (SideInstaller). BariStore يعمل داخل rootshell بلا خانة. الاثنان يقبلان ملفات IPA ومصادر متشابهة.</div>
+    </details>
+    <details>
+      <summary>هل يعمل على الآيباد؟</summary>
+      <div class="a">نعم، على iPadOS 27 أو أحدث، بنفس الخطوات والحدود.</div>
+    </details>
+    <details>
+      <summary>هل بيانات حسابي تُرفع لسيرفر؟</summary>
+      <div class="a">BariStore يعلن أنه بلا سيرفر وبلا تحليلات، وأن كلمة المرور لا تُحفظ. لكن هذا وعد خاص بالنسخة الرسمية — أي نسخة معاد بناؤها قد تفعل غير ذلك، لذلك المصدر مهم.</div>
+    </details>
+    <details>
+      <summary>هل هذا يسمح بتثبيت تطبيقات مدفوعة مجاناً؟</summary>
+      <div class="a">لا. هذه أدوات توقيع لحسابك أنت، وليست وسيلة قرصنة أو تجاوز للدفع.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== links ===== -->
+<section id="links" class="wrap">
+  <h2>روابط رسمية</h2>
+  <div class="panel">
+    <ul>
+      <li>BariStore (الموقع): <a href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">barismd.github.io/BariStore</a></li>
+      <li>BariStore (الكود): <a href="https://github.com/barismd/BariStore" target="_blank" rel="noopener">github.com/barismd/BariStore</a></li>
+      <li>rootshell: <a href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">App Store</a> · <a href="https://github.com/kitknox/rootshell" target="_blank" rel="noopener">github.com/kitknox/rootshell</a></li>
+      <li>LocalDevVPN: <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">App Store</a></li>
+      <li>SideInstaller (الطريقة القديمة): <a href="https://sideinstaller.net/install.html" target="_blank" rel="noopener">sideinstaller.net</a></li>
+      <li>SideStore: <a href="https://docs.sidestore.io" target="_blank" rel="noopener">docs.sidestore.io</a></li>
+      <li>LiveContainer: <a href="https://github.com/LiveContainer/LiveContainer" target="_blank" rel="noopener">github.com/LiveContainer/LiveContainer</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- ===== footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="about">
+        <strong>توقيع بلا كمبيوتر</strong> — دليل عربي غير رسمي، يشرح أدوات مفتوحة المصدر
+        طوّرها آخرون. لا علاقة له بأبل ولا بـ BariStore ولا بـ rootshell ولا بـ SideStore،
+        ولا يقدّم أي ملفات أو شهادات. المعلومات تُراجع يدوياً وقد تتغيّر بسرعة.
+      </div>
+      <nav>
+        <a href="#steps">الخطوات</a>
+        <a href="#limits">الحدود</a>
+        <a href="#safety">الأمان</a>
+        <a href="#faq">أسئلة</a>
+        <a href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">المصدر الرسمي</a>
+      </nav>
+    </div>
+    <p class="fine">
+      آخر مراجعة: ٢٩ نوفمبر ٢٠٢٦ · يطابق BariStore 1.2.0 وrootshell 1.0.16-178 · استخدم Apple ID فرعياً دائماً.
+    </p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite">تم النسخ</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll(".cmd").forEach(function (box) {
+    var code = box.querySelector("code");
+    var btn = box.querySelector(".copy");
+    if (!code || !btn) return;
+
+    btn.addEventListener("click", function () {
+      var text = code.textContent.trim();
+
+      function done() {
+        btn.classList.add("done");
+        btn.textContent = "تم النسخ";
+        showToast("تم نسخ الأمر");
+        setTimeout(function () {
+          btn.classList.remove("done");
+          btn.textContent = "نسخ";
+        }, 1800);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          if (legacyCopy(text)) done(); else showToast("انسخ الأمر يدوياً");
+        });
+      } else if (legacyCopy(text)) {
+        done();
+      } else {
+        showToast("انسخ الأمر يدوياً");
+      }
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.lnk'));
+  var targets = links
+    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && targets.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + en.target.id;
+          a.style.color = on ? "var(--text)" : "";
+          a.style.background = on ? "var(--card)" : "";
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    targets.forEach(function (t) { io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
