@@ -200,6 +200,29 @@ section{padding-block-start:54px; scroll-margin-block-start:76px}
 }
 .btn-card:hover{background:var(--line); text-decoration:none}
 
+/* ---------- app download buttons ---------- */
+.app-links{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-block-start:14px}
+@media (max-width:640px){ .app-links{grid-template-columns:1fr} }
+.app-btn{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 13px; border-radius:14px;
+  background:var(--card-2); border:1px solid var(--line);
+  color:var(--text); transition:border-color .15s ease, transform .15s ease;
+}
+.app-btn:hover{border-color:var(--accent); text-decoration:none; transform:translateY(-1px)}
+.app-btn .ico{
+  width:42px; height:42px; flex:none; border-radius:12px; display:grid; place-items:center;
+  background:linear-gradient(140deg, rgba(124,149,255,.22), rgba(155,139,255,.12));
+  border:1px solid rgba(124,149,255,.3); color:var(--accent);
+}
+.app-btn .txt{min-width:0}
+.app-btn b{display:block; font-size:15px; line-height:1.35}
+.app-btn small{display:block; color:var(--muted); font-size:12.5px; line-height:1.5; margin-block-start:1px}
+.app-btn .get{
+  margin-inline-start:auto; flex:none; font-size:12px; font-weight:800;
+  padding:6px 11px; border-radius:999px; background:var(--accent); color:var(--card);
+}
+
 /* ---------- steps ---------- */
 .steps{display:grid; gap:16px; margin-block-start:26px; counter-reset:s}
 .step{
@@ -458,7 +481,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 <section id="need" class="wrap">
   <div class="need">
     <div><b>النظام</b>iOS 27 أو أحدث<small>بدون كمبيوتر نهائياً</small></div>
-    <div><b>التطبيقات</b>rootshell + LocalDevVPN<small>مجانيان من App Store</small></div>
+    <div><b>التطبيقات</b><a href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">rootshell</a> + <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a><small>مجانيان من App Store</small></div>
     <div><b>الحساب</b>Apple ID فرعي<small>مُفضّل ألا يكون حسابك الأساسي</small></div>
     <div><b>الشبكة</b>Wi-Fi + وضع المطوّر<small>الواي فاي مطلوب في البداية</small></div>
   </div>
@@ -489,11 +512,27 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <article class="step">
       <div class="body">
         <h3>نزّل التطبيقين</h3>
-        <p>كلاهما مجاني على App Store. لا تنزّل نسخاً من مواقع أخرى.</p>
-        <ul>
-          <li><strong>rootshell</strong> — طرفية تشغّل BariStore. النسخة <strong>1.0.16-178</strong> أو أحدث.</li>
-          <li><strong>LocalDevVPN</strong> — نفق محلي يعيد الآيفون إلى نفسه، وهو ما يستبدل الكمبيوتر.</li>
-        </ul>
+        <p>كلاهما مجاني على App Store — اضغط للتحميل مباشرة. لا تنزّل نسخاً من مواقع أخرى.</p>
+        <div class="app-links">
+          <a class="app-btn" href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9 3 3-3 3M13.5 15H17"/>
+              </svg>
+            </span>
+            <span class="txt"><b>rootshell</b><small>طرفية تشغّل BariStore · 1.0.16-178 أو أحدث</small></span>
+            <span class="get">تحميل</span>
+          </a>
+          <a class="app-btn" href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6v5.6c0 4.2 3.1 8 7.5 8.9 4.4-.9 7.5-4.7 7.5-8.9V6L12 3Z"/><path d="m9 12 2 2 4-4.2"/>
+              </svg>
+            </span>
+            <span class="txt"><b>LocalDevVPN</b><small>نفق محلي يعيد الآيفون إلى نفسه</small></span>
+            <span class="get">تحميل</span>
+          </a>
+        </div>
       </div>
     </article>
 
@@ -651,7 +690,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <article class="step">
         <div class="body">
           <h3>شغّل LocalDevVPN</h3>
-          <p>على Wi-Fi، افتح النفق واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
+          <p>على Wi-Fi، افتح <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
         </div>
       </article>
 
