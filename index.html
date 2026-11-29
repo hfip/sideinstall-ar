@@ -172,6 +172,34 @@ section{padding-block-start:54px; scroll-margin-block-start:76px}
 .need b{display:block; font-size:12.5px; color:var(--muted); font-weight:700; margin-block-end:2px; letter-spacing:.01em}
 .need small{display:block; font-weight:500; color:var(--muted); font-size:13px; margin-block-start:4px; line-height:1.55}
 
+/* ---------- tabs ---------- */
+.tabs-bar{
+  display:flex; gap:6px; padding:6px; margin-block:20px 8px;
+  background:var(--card-2); border:1px solid var(--line); border-radius:14px;
+  flex-wrap:wrap;
+}
+.tabs-bar [role="tab"]{
+  flex:1 1 220px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border:1px solid transparent; background:transparent; color:var(--muted);
+  padding:10px 14px; border-radius:10px; cursor:pointer;
+  font-family:inherit; font-size:14.5px; font-weight:800; line-height:1.4;
+}
+.tabs-bar [role="tab"]:hover{color:var(--text)}
+.tabs-bar [role="tab"][aria-selected="true"]{
+  background:var(--card); color:var(--text); border-color:var(--line);
+  box-shadow:var(--shadow);
+}
+.tabs-bar .dotmark{width:8px; height:8px; border-radius:50%; background:var(--muted); opacity:.5; flex:none}
+.tabs-bar [aria-selected="true"] .dotmark{background:var(--good); opacity:1}
+.tab-panel[hidden]{display:none}
+.tab-note{font-size:14px; color:var(--muted); margin-block:10px 0; line-height:1.7}
+.btn-card{
+  display:inline-flex; align-items:center; gap:7px; margin-block-start:12px;
+  padding:8px 13px; border-radius:10px; font-size:13.5px; font-weight:800;
+  background:var(--card-2); color:var(--text); border:1px solid var(--line);
+}
+.btn-card:hover{background:var(--line); text-decoration:none}
+
 /* ---------- steps ---------- */
 .steps{display:grid; gap:16px; margin-block-start:26px; counter-reset:s}
 .step{
@@ -384,7 +412,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     </svg>
     <p><b>تحديث:</b> الطريقة <strong>عادت للعمل</strong> — بعد سحب أبل لـ Open Minis، انتقل BariStore إلى تطبيق
     <strong>rootshell</strong>. نسخة <strong>1.2.0</strong> (٢٨ نوفمبر ٢٠٢٦) هي أول نسخة تشتغل بهذه الطريقة.
-    <a href="#change">ما الذي تغيّر؟</a></p>
+    <a href="#steps" data-open-tab="bari">الخطوات</a> · <a href="#change">ما الذي تغيّر؟</a></p>
   </div>
 </div>
 
@@ -440,9 +468,22 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 <section id="steps" class="wrap">
   <h2>الخطوات</h2>
   <p style="color:var(--muted); max-width:70ch">
-    اتبعها بالترتيب. أكثر سببين للفشل: نسيان إعدادات rootshell، أو استخدام أمر قديم من Minis.
+    اختر طريقتك. <strong>الحالية</strong> تعمل على أي جهاز بنظام iOS 27، و<strong>القديمة</strong> لمن ما زال عنده Open Minis.
   </p>
 
+  <div class="tabs-bar" role="tablist" aria-label="اختر الطريقة">
+    <button role="tab" id="tab-bari" aria-selected="true" aria-controls="panel-bari" data-tab="bari">
+      <span class="dotmark" aria-hidden="true"></span> الطريقة الحالية · BariStore
+    </button>
+    <button role="tab" id="tab-minis" aria-selected="false" aria-controls="panel-minis" data-tab="minis" tabindex="-1">
+      <span class="dotmark" aria-hidden="true"></span> الطريقة القديمة · SideInstaller
+    </button>
+  </div>
+  <p class="tab-note">
+    الطريقة القديمة تعمل فقط إذا كان <strong>Open Minis</strong> مثبَّتاً على جهازك من قبل — فالتطبيق لم يعد متاحاً في App Store.
+  </p>
+
+  <div class="tab-panel" id="panel-bari" role="tabpanel" aria-labelledby="tab-bari" data-panel="bari">
   <div class="steps">
 
     <article class="step">
@@ -557,7 +598,136 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       </div>
     </article>
 
-  </div>
+  </div><!-- /steps -->
+  </div><!-- /panel-bari -->
+
+  <!-- ===== old method ===== -->
+  <div class="tab-panel" id="panel-minis" role="tabpanel" aria-labelledby="tab-minis" data-panel="minis" hidden>
+
+    <div class="panel" style="margin-block-start:14px">
+      <h3>لمن عنده Open Minis مثبَّتاً فقط</h3>
+      <p class="note" style="margin-block-start:6px">
+        أبل سحبت التطبيق من App Store، فلا يمكن تثبيته الآن. هذه الخطوات لمن ثبّته سابقاً وما زال على جهازه.
+        إذا لم يكن عندك، استخدم <strong>الطريقة الحالية</strong> أعلاه.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <article class="step">
+        <div class="body">
+          <h3>تأكد من إصدار Open Minis</h3>
+          <p>يجب أن يكون <strong>1.16 أو أحدث</strong> (الإصدار الذي أضاف الاقتران الذاتي في ١٤ نوفمبر ٢٠٢٦).</p>
+          <p style="margin-block-start:6px">إذا كان الإصدار أقدم: لا يمكن تحديثه الآن لأن التطبيق مسحوب من App Store — استخدم الطريقة الحالية.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>اسمح للموقع «دائماً»</h3>
+          <p>الإعدادات › التطبيقات › Open Minis › <span class="path">الموقع</span> › <strong>دائماً (Always)</strong>.</p>
+          <p style="margin-block-start:6px">ليس لتتبّع موقعك: iOS يوقف التطبيقات في الخلفية، وهذا الإذن يُبقي Minis يعمل حتى ينتهي التثبيت.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>فعّل وضع المطوّر</h3>
+          <p>الإعدادات › الخصوصية والأمان › <span class="path">وضع المطوّر</span> › فعّله › أعد تشغيل الجهاز › أكّد بعد فتح القفل.</p>
+          <details class="box">
+            <summary>الخيار غير موجود في الإعدادات؟</summary>
+            <div class="inner">
+              <p>شغّل <strong>LocalDevVPN</strong>، ثم في Open Minis › أيقونة الكونسول › <strong>Shell Terminal</strong> نفّذ:</p>
+              <div class="cmd">
+                <code>wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh -s developer-mode</code>
+                <button class="copy" type="button">نسخ</button>
+              </div>
+              <p style="margin-block-start:10px">سيظهر الخيار بعد ذلك. لا تستخدم هذا الأمر إلا في هذه الحالة.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>شغّل LocalDevVPN</h3>
+          <p>على Wi-Fi، افتح النفق واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>نفّذ أمر التثبيت</h3>
+          <p>Open Minis › أيقونة الكونسول أعلى اليمين › <strong>Shell Terminal</strong> › الصق الأمر واضغط Return:</p>
+          <div class="cmd">
+            <code>wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh</code>
+            <button class="copy" type="button">نسخ</button>
+          </div>
+          <details class="box">
+            <summary>GitHub محجوب عندك؟ (الصين / إيران)</summary>
+            <div class="inner">
+              <p>استخدم نسخة jsDelivr، ولكن <strong>شغّل VPN يوصل إلى GitHub وليس LocalDevVPN</strong>، لأن الأداة تحتاج تنزيل SideInstaller أولاً ثم تطلب منك التبديل إلى LocalDevVPN.</p>
+              <div class="cmd">
+                <code>wget -qO- https://fastly.jsdelivr.net/gh/FrizzleM/siboot@main/minis/install.sh | sh</code>
+                <button class="copy" type="button">نسخ</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>اتبع صفحة siboot</h3>
+          <ul>
+            <li>اضغط <strong>Start pairing</strong>.</li>
+            <li>الإعدادات › الخصوصية والأمان › وضع المطوّر › اسحب للأسفل › <strong>Pair with siboot</strong>.</li>
+            <li>أدخل رمز قفل الجهاز، ثم الرمز السداسي الذي يعرضه siboot (يصلك إشعار أيضاً).</li>
+            <li>لا تُغلق النافذة الصغيرة التي تظهر فوق Minis — هي التي تُبقيه يعمل أثناء وجودك في الإعدادات.</li>
+            <li>ارجع إلى Minis، وأدخل بريد Apple ID ثم كلمة المرور ثم رمز التحقق.</li>
+            <li><strong>أبقِ Minis مفتوحاً</strong> حتى تظهر رسالة الانتهاء.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>وثّق الحساب</h3>
+          <p>الإعدادات › عام › <span class="path">VPN وإدارة الجهاز</span> › اختر حسابك › <strong>Trust</strong>. بدون هذه الخطوة لن يفتح SideInstaller.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>افتح SideInstaller واختر ما تريد</h3>
+          <p>سجّل الدخول بنفس الحساب، ثم اختر:</p>
+          <ul>
+            <li><strong>SideStore</strong> — متجر sideload مع تجديد تلقائي.</li>
+            <li><strong>SideStore + LiveContainer</strong> — تطبيقات كثيرة داخل حاوية واحدة.</li>
+            <li><strong>AltStore Classic</strong> — البديل المعروف، مع ملف اقتران جاهز.</li>
+            <li><strong>Madeira</strong> — لتشغيل ألعاب الحاسوب على الآيفون.</li>
+            <li><strong>ملف IPA خاص بك</strong> — يوقّعه بحسابك ويثبّته.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="body">
+          <h3>استخدم SideStore</h3>
+          <p>استورد ملفات IPA من تطبيق الملفات، وأضف مصادر التطبيقات، وأدر التوقيع والتجديد من <strong>My Apps</strong>. الجديد هنا: SideInstaller نفسه يحتل خانة من الثلاث، بخلاف BariStore.</p>
+        </div>
+      </article>
+
+    </div><!-- /steps -->
+
+    <div class="panel" style="margin-block-start:6px">
+      <p class="note" style="margin-block-start:0">
+        <strong>ملاحظة:</strong> على iOS 26.4 حتى 26.7 تحتاج ملف اقتران بعيد (Remote pairing) يُنشأ مرة واحدة على كمبيوتر، وعلى 17.4–26.3 ملف اقتران عادي.
+        الآيفون على iOS 27 لا يحتاج أياً منهما.
+      </p>
+    </div>
+
+  </div><!-- /panel-minis -->
 </section>
 
 <!-- ===== what it does ===== -->
@@ -642,20 +812,18 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
         <li>يعمل فقط إذا كان Open Minis مثبَّتاً على جهازك من قبل.</li>
         <li>أكثر نضجاً، لكن مساره مغلق للأجهزة الجديدة.</li>
       </ul>
+      <a class="btn-card" href="#steps" data-open-tab="minis">افتح خطوات الطريقة القديمة ←</a>
     </div>
   </div>
 
-  <details class="box" style="margin-block-start:16px">
-    <summary>عندي Open Minis مثبَّت — هل أستخدم SideInstaller؟</summary>
-    <div class="inner">
-      <p>نعم، يبقى خياراً ممتازاً وأكثر نضجاً. في Open Minis › Shell Terminal نفّذ:</p>
-      <div class="cmd">
-        <code>wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh</code>
-        <button class="copy" type="button">نسخ</button>
-      </div>
-      <p style="margin-block-start:10px">ويبقى شرط وضع المطوّر وصلاحية الموقع «دائماً» وLocalDevVPN. أما إن لم يكن Minis مثبَّتاً، فلا يمكن تثبيته الآن — استخدم BariStore.</p>
-    </div>
-  </details>
+  <div class="panel" style="margin-block-start:16px">
+    <h3>عندك Open Minis مثبَّت؟</h3>
+    <p class="note" style="margin-block-start:6px">
+      يبقى خياراً ممتازاً وأكثر نضجاً من BariStore. الخطوات الكاملة والأوامر موجودة في
+      <a href="#steps" data-open-tab="minis">تبويب «الطريقة القديمة»</a> أعلى الصفحة — بما فيها أمر siboot،
+      وخطوة وضع المطوّر، والاقتران، وتثبيت SideStore.
+    </p>
+  </div>
 </section>
 
 <!-- ===== limits ===== -->
@@ -699,7 +867,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   <div class="faq">
     <details>
       <summary>هل أحتاج Open Minis؟</summary>
-      <div class="a">لا. الطريقة الحالية تستخدم rootshell فقط. Open Minis مطلوب فقط للطريقة القديمة (SideInstaller) إن كان مثبَّتاً عندك.</div>
+      <div class="a">لا للطريقة الحالية: BariStore يعمل داخل rootshell فقط. أما إذا كان Open Minis مثبَّتاً عندك من قبل، فتقدر تستخدم <a href="#steps" data-open-tab="minis">تبويب «الطريقة القديمة»</a> وتثبّت SideStore عبر siboot.</div>
     </details>
     <details>
       <summary>هل أحتاج جيلبريك أو كمبيوتر؟</summary>
@@ -840,6 +1008,58 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       }
     });
   });
+
+  // Tabs: current method (BariStore) vs old method (SideInstaller)
+  (function () {
+    var bar = document.querySelector(".tabs-bar");
+    if (!bar) return;
+
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+
+    function activate(name, focus) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-tab") === name;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-panel") !== name;
+      });
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        activate(t.getAttribute("data-tab"), false);
+      });
+      t.addEventListener("keydown", function (e) {
+        var n = i;
+        // RTL: the tab on the left is the next one.
+        if (e.key === "ArrowLeft") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowRight") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        activate(tabs[n].getAttribute("data-tab"), true);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-open-tab]"), function (el) {
+      el.addEventListener("click", function (e) {
+        var name = el.getAttribute("data-open-tab");
+        if (!name) return;
+        e.preventDefault();
+        activate(name, false);
+        var target = document.getElementById("steps");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (history.replaceState) history.replaceState(null, "", "#steps");
+      });
+    });
+
+    if (location.hash === "#minis" || location.hash === "#old") activate("minis", false);
+  })();
 
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.lnk'));
   var targets = links
