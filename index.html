@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تثبيت التطبيقات على الآيفون بدون كمبيوتر — دليل عربي (rootshell + BariStore)</title>
-<meta name="description" content="دليل عربي محدّث: تثبيت وتوقيع وتجديد تطبيقات iOS على الجهاز نفسه باستخدام rootshell وBariStore — بدون كمبيوتر وبدون جيلبريك.">
+<title>تثبيت التطبيقات على الآيفون بدون كمبيوتر — دليل عربي (a-Shell + BariStore)</title>
+<meta name="description" content="دليل عربي محدّث: تثبيت وتوقيع وتجديد تطبيقات iOS على الجهاز نفسه باستخدام a-Shell وBariStore — بدون كمبيوتر وبدون جيلبريك.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a0f1e">
 <meta property="og:title" content="تثبيت التطبيقات على الآيفون بدون كمبيوتر — دليل عربي">
-<meta property="og:description" content="الطريقة الجديدة بعد سحب Open Minis: BariStore داخل rootshell. خطوات عربية كاملة.">
+<meta property="og:description" content="الطريقة الجديدة: BariStore داخل a-Shell. خطوات عربية كاملة وأوامر جاهزة.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c8cff'/%3E%3Cpath d='M20 16h24v12c0 8-5.4 14-12 14s-12-6-12-14z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M32 42v8' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -350,7 +350,6 @@ td:first-child{direction:ltr; text-align:start; font-family:var(--mono); font-si
   background:var(--bg); border:4px solid var(--accent);
   box-shadow:0 0 0 4px var(--bg);
 }
-.timeline li.done::before{background:var(--accent)}
 .timeline .when{display:block; font-size:12.5px; color:var(--muted); font-weight:800; letter-spacing:.02em}
 .timeline .what{display:block; font-size:15.3px; color:var(--text)}
 .timeline .what span{color:var(--muted)}
@@ -433,9 +432,9 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="m4 12.5 5 5L20 6.5"/>
     </svg>
-    <p><b>تحديث:</b> الطريقة <strong>عادت للعمل</strong> — بعد سحب أبل لـ Open Minis، انتقل BariStore إلى تطبيق
-    <strong>rootshell</strong>. نسخة <strong>1.2.0</strong> (٢٨ نوفمبر ٢٠٢٦) هي أول نسخة تشتغل بهذه الطريقة.
-    <a href="#steps" data-open-tab="bari">الخطوات</a> · <a href="#change">ما الذي تغيّر؟</a></p>
+    <p><b>تحديث ٣ ديسمبر:</b> انتقل BariStore إلى <strong>a-Shell</strong> (الإصدار 1.3.3). التطبيق
+    <strong>rootshell 1.0.18</strong> أزال بيئة WebAssembly التي كان يحتاجها، فلم يعد التثبيت منه ممكناً.
+    <a href="#steps" data-open-tab="bari">الخطوات الجديدة</a> · <a href="#change">ما الذي تغيّر؟</a></p>
   </div>
 </div>
 
@@ -448,13 +447,13 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <h1>ثبّت التطبيقات على <span class="hl">الآيفون نفسه</span><br>بدون كمبيوتر</h1>
       <p class="sub">
         توقيع وتثبيت وتجديد تطبيقات iOS على الجهاز، بحساب Apple ID مجاني —
-        بدون ماك أو ويندوز، وبدون جيلبريك. هذه هي الطريقة الجديدة: <strong>BariStore</strong> داخل <strong>rootshell</strong>.
+        بدون ماك أو ويندوز، وبدون جيلبريك. الطريقة الجديدة: <strong>BariStore</strong> داخل <strong>a-Shell</strong>.
       </p>
       <div class="cta">
         <a class="btn btn-primary" href="#steps">ابدأ الخطوات</a>
         <a class="btn btn-ghost" href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">المصدر الرسمي ↗</a>
       </div>
-      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.2.0</strong> + <strong>rootshell 1.0.16-178+</strong> · آخر مراجعة: ٢٩ نوفمبر ٢٠٢٦</p>
+      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.3.3</strong> + <strong>a-Shell 2.4.0</strong> · آخر مراجعة: ٣ ديسمبر ٢٠٢٦</p>
     </div>
 
     <div class="term" aria-hidden="true">
@@ -462,16 +461,17 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
         <span class="dot" style="background:#ff5f57"></span>
         <span class="dot" style="background:#febc2e"></span>
         <span class="dot" style="background:#28c840"></span>
-        <span class="t">rootshell — local shell</span>
+        <span class="t">a-Shell</span>
       </div>
-      <div class="body"><span class="dim">root@iphone ~ %</span> <span class="c">sh -c "$(curl -fsSL</span>
-<span class="c">https://barismd.github.io/</span>
-<span class="c">BariStore/install.sh)"</span>
+      <div class="body"><span class="dim">~ $</span> <span class="c">curl -fsSL https://barismd</span>
+<span class="c">.github.io/BariStore/install.sh | sh</span>
 
-<span class="dim">Downloading BariStore…</span>
-<span class="ok">✓ installed ~/bin/baristore.wasm</span>
-<span class="dim">opening the store in Safari…</span>
-<span class="p">» Pair with BariStore</span>
+<span class="dim">Downloading BariStore...</span>
+<span class="ok">✓ installed</span>
+<span class="dim">~ $</span> <span class="p">baristore</span>
+
+<span class="dim">opening the store...</span>
+<span class="ok">» Pair with BariStore</span>
 <span class="cursor"></span></div>
     </div>
   </div>
@@ -481,7 +481,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 <section id="need" class="wrap">
   <div class="need">
     <div><b>النظام</b>iOS 27 أو أحدث<small>بدون كمبيوتر نهائياً</small></div>
-    <div><b>التطبيقات</b><a href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">rootshell</a> + <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a><small>مجانيان من App Store</small></div>
+    <div><b>التطبيقات</b><a href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">a-Shell</a> + <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a><small>مجانيان من App Store</small></div>
     <div><b>الحساب</b>Apple ID فرعي<small>مُفضّل ألا يكون حسابك الأساسي</small></div>
     <div><b>الشبكة</b>Wi-Fi + وضع المطوّر<small>الواي فاي مطلوب في البداية</small></div>
   </div>
@@ -491,7 +491,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 <section id="steps" class="wrap">
   <h2>الخطوات</h2>
   <p style="color:var(--muted); max-width:70ch">
-    اختر طريقتك. <strong>الحالية</strong> تعمل على أي جهاز بنظام iOS 27، و<strong>القديمة</strong> لمن ما زال عنده Open Minis.
+    اختر طريقتك. <strong>الحالية</strong> تعمل على أي جهاز بنظام iOS 27 عبر a-Shell، و<strong>القديمة</strong> لمن ما زال عنده Open Minis.
   </p>
 
   <div class="tabs-bar" role="tablist" aria-label="اختر الطريقة">
@@ -512,15 +512,15 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <article class="step">
       <div class="body">
         <h3>نزّل التطبيقين</h3>
-        <p>كلاهما مجاني على App Store — اضغط للتحميل مباشرة. لا تنزّل نسخاً من مواقع أخرى.</p>
+        <p>كلاهما مجاني على App Store. لا تنزّل نسخاً من مواقع أخرى.</p>
         <div class="app-links">
-          <a class="app-btn" href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">
+          <a class="app-btn" href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">
             <span class="ico" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9 3 3-3 3M13.5 15H17"/>
               </svg>
             </span>
-            <span class="txt"><b>rootshell</b><small>طرفية تشغّل BariStore · 1.0.16-178 أو أحدث</small></span>
+            <span class="txt"><b>a-Shell</b><small>يُشغّل BariStore · ‏2.2GB (أو mini بحجم 380MB)</small></span>
             <span class="get">تحميل</span>
           </a>
           <a class="app-btn" href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">
@@ -533,6 +533,9 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
             <span class="get">تحميل</span>
           </a>
         </div>
+        <p style="margin-block-start:8px; font-size:14px">
+          ما تبي a-Shell الكامل؟ <a href="https://apps.apple.com/app/id1543537943" target="_blank" rel="noopener">a-Shell mini</a> يعمل بنفس الطريقة وبحجم أصغر.
+        </p>
       </div>
     </article>
 
@@ -540,102 +543,103 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <div class="body">
         <h3>فعّل وضع المطوّر</h3>
         <p>الإعدادات › الخصوصية والأمان › <span class="path">وضع المطوّر</span> › فعّله › أعد تشغيل الجهاز › أكّد بعد فتح القفل.</p>
-        <p style="margin-block-start:6px">إذا لم يكن الخيار موجوداً أصلاً، لا تتوقف: أكمل الخطوات، وسيظهر تلقائياً بعد أن يبدأ BariStore الاقتران (الخطوة ٦).</p>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="body">
-        <h3>اضبط rootshell (أربعة أشياء)</h3>
-        <ul>
-          <li><strong>Settings › General › Location Diary Mode</strong> → تشغيل. يُبقي BariStore يعمل أثناء تنقّلك بين Safari والإعدادات.</li>
-          <li><strong>Settings › General › Terminal Notifications</strong> → تشغيل. رمز الاقتران يصلك كإشعار.</li>
-          <li><strong>Settings › Terminal › Open Links from Programs</strong> → تشغيل. يفتح المتجر في Safari تلقائياً.</li>
-          <li><strong>الشبكة المحلية</strong> → اضغط <strong>Allow</strong> عند أول طلب.</li>
-        </ul>
-        <details class="box">
-          <summary>رفضت السماح بالشبكة المحلية؟</summary>
-          <div class="inner">
-            <p>افتح الإعدادات › الخصوصية والأمان › <strong>الشبكة المحلية</strong> › فعّل المفتاح أمام <strong>rootshell</strong>، ثم أعد تشغيل rootshell.</p>
-          </div>
-        </details>
+        <p style="margin-block-start:6px">إذا لم يكن الخيار موجوداً أصلاً، لا تتوقف: أكمل الخطوات، وسيظهر تلقائياً بعد أن يبدأ BariStore الاقتران.</p>
       </div>
     </article>
 
     <article class="step">
       <div class="body">
         <h3>شغّل LocalDevVPN</h3>
-        <p>على Wi-Fi، افتح النفق واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
+        <p>على Wi-Fi، افتح <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
       </div>
     </article>
 
     <article class="step">
       <div class="body">
-        <h3>نفّذ سطر التثبيت</h3>
-        <p>في تبويب rootshell، الصق هذا السطر واضغط Return:</p>
+        <h3>نفّذ سطر التثبيت في a-Shell</h3>
+        <p>افتح <strong>a-Shell</strong> والصق هذا السطر واضغط Return:</p>
         <div class="cmd">
-          <code>sh -c "$(curl -fsSL https://barismd.github.io/BariStore/install.sh)"</code>
+          <code>curl -fsSL https://barismd.github.io/BariStore/install.sh | sh</code>
           <button class="copy" type="button">نسخ</button>
         </div>
-        <p style="margin-block-start:8px">يطبع نفس التعليمات، ثم يفتح المتجر في Safari.</p>
+        <p style="margin-block-start:8px">ينزّل BariStore داخل مجلد a-Shell ويضيف أمر <span class="kbd">baristore</span>.</p>
         <details class="box">
-          <summary>لماذا <span class="kbd">sh -c</span> وليس <span class="kbd">wget … | sh</span>؟</summary>
+          <summary>أوامر قديمة لا تعمل هنا</summary>
           <div class="inner">
-            <p>شل rootshell لا يدعم تمرير مخرجات برنامج إلى آخر بالأنابيب، ولا <span class="kbd">curl … | sh</span>. هذا الشكل هو المدعوم رسمياً.</p>
-            <p>أمر <span class="kbd">wget -qO- … | sh</span> القديم يخص Open Minis فقط، ولن يعمل هنا (وإن شغّلته فسيعطيك نسخة Minis القديمة إن وُجد مجلد Minis).</p>
+            <p>سطر Open Minis (<span class="kbd">wget … | sh</span>) وسطر rootshell (<span class="kbd">sh -c "$(curl …)"</span>) لم يعدا يثبّتان BariStore — السكربت يكتشف التطبيق وينصحك بالانتقال إلى a-Shell.</p>
+            <p>إن كنت على BariStore قديم في Minis أو rootshell، فهو يستمر بالعمل والتحديث، وفيه خيار نقل كل شيء إلى a-Shell (انظر صندوق الانتقال أدناه).</p>
           </div>
         </details>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="body">
+        <h3>اكتب <span class="kbd">baristore</span></h3>
+        <p>تفتح صفحة المتجر داخل متصفح a-Shell، وترشدك خطوة بخطوة: LocalDevVPN، وضع المطوّر، الاقتران، ثم حساب Apple ID.</p>
+        <p style="margin-block-start:6px"><strong>أبقِ a-Shell مفتوحاً</strong> أثناء العمل — iOS يوقف التطبيقات في الخلفية.</p>
       </div>
     </article>
 
     <article class="step">
       <div class="body">
         <h3>اقترن الجهاز</h3>
-        <p>في صفحة BariStore التي فُتحت في Safari:</p>
+        <p>من صفحة الإعداد:</p>
         <ul>
           <li>اضغط <strong>Start pairing</strong>.</li>
           <li>الإعدادات › الخصوصية والأمان › وضع المطوّر › اسحب للأسفل › <strong>Pair with BariStore</strong>.</li>
-          <li>أدخل رمز قفل الجهاز، ثم الرمز السداسي الذي يصلك كإشعار ويظهر في الصفحة.</li>
-          <li>ارجع إلى Safari وأكمل.</li>
+          <li>أدخل رمز قفل الجهاز، ثم الرمز السداسي الذي يظهر لك (ويصلك كإشعار).</li>
+          <li>ارجع إلى a-Shell وأكمل.</li>
         </ul>
       </div>
     </article>
 
     <article class="step">
       <div class="body">
-        <h3>سجّل الدخول بحساب Apple ID</h3>
-        <p>أدخل البريد وكلمة المرور ورمز التحقق. كلمة المرور لا تُحفظ: تتحول على الجهاز إلى إثبات لمرة واحدة.</p>
-        <p style="margin-block-start:6px">عند النجاح تُنزَّل الحزمة وتُوقَّع بحسابك وتُثبَّت — كل ذلك على الآيفون.</p>
+        <h3>سجّل الدخول واختر تطبيقاتك</h3>
+        <p>أدخل بريد Apple ID وكلمة المرور ورمز التحقق. كلمة المرور لا تُحفظ: تتحول على الجهاز إلى إثبات لمرة واحدة.</p>
+        <p style="margin-block-start:6px">بعدها: تصفّح <strong>Featured</strong>، أو أضف ملف IPA من تطبيق الملفات، أو أضف مصدر تطبيقات، أو أرسل تطبيقاً إلى <strong>LiveContainer</strong>، أو شغّل <strong>JIT</strong> بضغطة.</p>
       </div>
     </article>
 
     <article class="step">
       <div class="body">
-        <h3>اختر تطبيقاتك</h3>
-        <p>من المتجر: تصفّح <strong>Featured</strong>، أو أضف ملف IPA من تطبيق الملفات، أو أضف مصدر تطبيقات، أو أرسل تطبيقاً مباشرة إلى <strong>LiveContainer</strong>، أو شغّل <strong>JIT</strong> بضغطة.</p>
-        <p style="margin-block-start:6px">التطبيقات تُجدَّد من <strong>My Apps</strong> › Refresh all، والتحديثات من قسم Updates.</p>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="body">
-        <h3>بعد اليوم</h3>
-        <p>اكتب في rootshell:</p>
+        <h3>الاستخدام اليومي</h3>
+        <p>من a-Shell:</p>
         <div class="cmd">
           <code>baristore</code>
           <button class="copy" type="button">نسخ</button>
         </div>
-        <p style="margin-block-start:8px">وللتحديث: <span class="kbd">baristore update</span> — ولمشاركة سجل المشكلة: <span class="kbd">baristore log</span>.</p>
+        <p style="margin-block-start:8px">
+          <span class="kbd">baristore refresh</span> يجدّد كل التطبيقات ·
+          <span class="kbd">baristore update</span> يحدّث BariStore ·
+          <span class="kbd">baristore openjit &lt;id&gt;</span> يفتح تطبيقاً بـ JIT ·
+          <span class="kbd">baristore log</span> للسجل.
+        </p>
         <details class="box">
-          <summary>اختصار على الشاشة الرئيسية (اختياري)</summary>
+          <summary>اختصار على الشاشة الرئيسية + تجديد يومي تلقائي</summary>
           <div class="inner">
-            <p><strong>١.</strong> في rootshell: Profiles › <strong>+</strong> › Protocol: <strong>Local Shell</strong> › Name: BariStore › Startup Command: <span class="kbd">baristore</span> › Save.</p>
-            <p><strong>٢.</strong> في تطبيق Shortcuts: إجراء <strong>Open Connection Profile</strong> › اختر BariStore › سمِّه BariStore › ⓘ › <strong>Add to Home Screen</strong>.</p>
-            <p>ملاحظة: rootshell يفتح تبويباً جديداً كل مرة؛ إذا كان BariStore يعمل أصلاً، أغلق التبويب الزائد.</p>
+            <p><strong>فتح المتجر:</strong> في تطبيق Shortcuts: Connect LocalDevVPN › Wait 1s › <strong>Execute Command</strong> (a-Shell) بالأمر <span class="kbd">baristore</span> › Open the app: <strong>Yes</strong> › سمِّه BariStore › ⓘ › Add to Home Screen.</p>
+            <p><strong>تجديد كل التطبيقات:</strong> نفس الاختصار بأمر <span class="kbd">baristore refresh</span> وOpen the app: <strong>No</strong>.</p>
+            <p><strong>تجديد يومي تلقائي:</strong> Shortcuts › Automation › Time of Day (يومياً) › Run Immediately › Run Shortcut: Refresh all.</p>
           </div>
         </details>
       </div>
     </article>
+
+    <div class="panel" style="margin-block-start:4px">
+      <h3>الانتقال من BariStore القديم (Minis أو rootshell)</h3>
+      <p class="note" style="margin-block-start:6px">
+        القديم يستمر بالعمل. لتنتقل بكل شيء — جلسة Apple ID، الشهادة، الاقتران، التطبيقات، المصادر — دون إعادة ضبط:
+      </p>
+      <ul>
+        <li>حدّث BariStore القديم إلى <strong>1.1.3</strong> (Minis) أو <strong>1.2.4</strong> (rootshell).</li>
+        <li>Options › <strong>Switch to a-Shell</strong> › اختر كلمة مرور (١٠ أحرف على الأقل) › أنشئ الملف.</li>
+        <li>احفظ الملف في مجلد a-Shell (Files › On My iPhone › a-Shell).</li>
+        <li>ثبّت BariStore في a-Shell (السطر أعلاه)، ثم <span class="kbd">baristore</span> › <strong>Switching from another version?</strong> › اختر الملف › أدخل كلمة المرور.</li>
+      </ul>
+      <p class="note">الملف مشفّر بـ AES-256-GCM. لا ترسله ولا تحفظه مع كلمة مروره، واحذفه بعد نجاح الانتقال.</p>
+    </div>
 
   </div><!-- /steps -->
   </div><!-- /panel-bari -->
@@ -779,19 +783,19 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     </div>
     <div class="pick">
       <h3>لا يحتل خانة</h3>
-      <p>يعمل داخل rootshell، فلا يُحسب من حدّ الثلاثة تطبيقات. الثلاث خانات كلها لك.</p>
+      <p>يعمل داخل a-Shell، فلا يُحسب من حدّ الثلاثة تطبيقات. الثلاث خانات كلها لك.</p>
     </div>
     <div class="pick">
       <h3>تجديد سريع</h3>
-      <p>التجديد يمدّد الشهادات فقط — بلا تنزيل أو توقيع أو رفع من جديد.</p>
+      <p>التجديد يمدّد الشهادات فقط — بلا تنزيل أو توقيع أو رفع من جديد، ويحفظ بيانات التطبيقات.</p>
     </div>
     <div class="pick">
       <h3>JIT بضغطة</h3>
-      <p>تشغيل المحاكيات والتطبيقات التي تحتاج JIT من داخل المتجر مباشرة.</p>
+      <p>تشغيل المحاكيات والتطبيقات التي تحتاج JIT، من داخل المتجر أو بأمر <span class="kbd">baristore openjit</span>.</p>
     </div>
     <div class="pick">
-      <h3>LiveContainer</h3>
-      <p>أرسل أي تطبيق أو IPA إلى LiveContainer، فيعمل داخل حاوية واحدة مع تطبيقات أخرى.</p>
+      <h3>LiveContainer 2 و3</h3>
+      <p>أرسل أي تطبيق أو IPA إلى LiveContainer، وشغّل أكثر من تطبيق داخل حاوية واحدة.</p>
     </div>
     <div class="pick">
       <h3>أيقوناتك ومعرّفاتك</h3>
@@ -802,12 +806,12 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <p>صدّر الشهادة من الآيفون واستوردها في الآيباد (أو العكس) بنفس الحساب.</p>
     </div>
     <div class="pick">
-      <h3>متوافق مع الأدوات</h3>
-      <p>يسلّم ملف الاقتران والشهادة لـ SideStore وAltStore وLiveContainer وStikDebug.</p>
+      <h3>شهادات Enterprise</h3>
+      <p>تفضّل شهادة جاهزة؟ وقّع بملف <span class="kbd">.p12</span> وبروفايله بدل حساب Apple ID.</p>
     </div>
     <div class="pick">
       <h3>بلا سيرفر</h3>
-      <p>لا حسابات ولا تحليلات. الصفحة تُخدم على الجهاز نفسه بعنوان عشوائي لا يعرفه غيرك.</p>
+      <p>لا حسابات ولا تحليلات. المفاتيح وملف الاقتران يبقون داخل مجلد a-Shell.</p>
     </div>
   </div>
 </section>
@@ -816,7 +820,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 <section id="change" class="wrap">
   <h2>ما الذي تغيّر؟</h2>
   <p style="color:var(--muted); max-width:70ch">
-    الطريقة التي انتشرت في نوفمبر كانت تعتمد على Open Minis. أبل سحبته، ثم انتقل المشروع إلى rootshell خلال يوم.
+    الطريقة تغيّرت منصتها ثلاث مرات خلال ثلاثة أسابيع. هذا ملخص ما حدث، حتى تعرف أي نسخة تشتغل معك.
   </p>
   <ul class="timeline">
     <li class="done">
@@ -829,7 +833,15 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     </li>
     <li class="done">
       <span class="when">٢٨ نوفمبر ٢٠٢٦</span>
-      <span class="what">BariStore 1.2.0 ينتقل إلى rootshell <span>— نسخة WebAssembly تشتغل داخل تبويب، والطريقة تعود للعمل.</span></span>
+      <span class="what">BariStore 1.2.0 ينتقل إلى rootshell <span>— نسخة WebAssembly تشتغل داخل تبويب.</span></span>
+    </li>
+    <li class="done">
+      <span class="when">١ ديسمبر ٢٠٢٦</span>
+      <span class="what">rootshell 1.0.18 يزيل بيئة WebAssembly <span>— فيتوقف التثبيت من rootshell.</span></span>
+    </li>
+    <li class="done">
+      <span class="when">٣ ديسمبر ٢٠٢٦</span>
+      <span class="what">BariStore 1.3.3 ينتقل إلى a-Shell <span>— Python 3.13 داخل التطبيق، والطريقة تعود للعمل.</span></span>
     </li>
   </ul>
 
@@ -838,10 +850,11 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <h3>BariStore <span class="tag good">الحالي</span></h3>
       <span class="src">barismd.github.io/BariStore</span>
       <ul>
-        <li>متجر كامل يعمل داخل rootshell — لا يحتاج Open Minis.</li>
+        <li>متجر كامل يعمل داخل a-Shell — لا يحتاج Open Minis ولا rootshell.</li>
         <li>لا يحتل أي خانة من الثلاث.</li>
-        <li>نسخة 1.2.0 عمرها يوم واحد: جديدة وقوية، لكن أقل تجربة.</li>
+        <li>نسخة 1.3.3: ناضجة عملياً، لكن ما زالت تتغير بسرعة.</li>
       </ul>
+      <a class="btn-card" href="#steps" data-open-tab="bari">افتح خطوات الطريقة الحالية ←</a>
     </div>
     <div>
       <h3>SideInstaller <span class="tag">الطريقة القديمة</span></h3>
@@ -856,11 +869,10 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   </div>
 
   <div class="panel" style="margin-block-start:16px">
-    <h3>عندك Open Minis مثبَّت؟</h3>
+    <h3>عندك BariStore قديم (Minis أو rootshell)؟</h3>
     <p class="note" style="margin-block-start:6px">
-      يبقى خياراً ممتازاً وأكثر نضجاً من BariStore. الخطوات الكاملة والأوامر موجودة في
-      <a href="#steps" data-open-tab="minis">تبويب «الطريقة القديمة»</a> أعلى الصفحة — بما فيها أمر siboot،
-      وخطوة وضع المطوّر، والاقتران، وتثبيت SideStore.
+      يستمر بالعمل والتحديث، ويقدر ينقل كل شيء إلى a-Shell بملف مشفّر — بلا إعادة اقتران ولا تسجيل دخول.
+      التفاصيل في <a href="#steps" data-open-tab="bari">تبويب الطريقة الحالية</a> أسفل الخطوات.
     </p>
   </div>
 </section>
@@ -877,7 +889,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <li><strong>التجديد التلقائي</strong> يحتاج اتصال شبكة دورياً، وليس إعفاءً دائماً من التوقيع.</li>
       <li><strong>حساب مطوّر مدفوع</strong> يُلغي هذه الحدود (سنة كاملة لكل توقيع).</li>
     </ul>
-    <p class="note">تذكير: iOS يشغّل VPN واحداً فقط؛ أثناء الاقتران والتثبيت يجب أن يكون LocalDevVPN هو المتصل.</p>
+    <p class="note">تذكير: iOS يشغّل VPN واحداً فقط؛ أثناء الاقتران والتثبيت والتجديد يجب أن يكون LocalDevVPN هو المتصل.</p>
   </div>
 </section>
 
@@ -893,8 +905,9 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <li><strong>استخدم Apple ID فرعياً</strong> مخصصاً للتوقيع — لا حسابك الأساسي المرتبط ببطاقة بنكية أو صور أو iCloud مهم.</li>
       <li><strong>BariStore من مصدر واحد:</strong> <span class="kbd">barismd.github.io/BariStore</span> أو مستودع GitHub. أي دومين آخر قد يعطيك نسخة معدّلة تسرق الحساب.</li>
       <li><strong>لا تثبّت نسخاً معاد توقيعها</strong> من قنوات تلقرام أو ديسكورد — الكود المفتوح يمكن تعديله لسرقة الحساب مع بقاء الشكل نفسه.</li>
-      <li><strong>أمر <span class="kbd">sh -c "$(curl …)"</span> ينفّذ كوداً من الإنترنت.</strong> لا تشغّل أمراً لا تعرف مصدره، وتأكد من الرابط حرفياً.</li>
+      <li><strong>أمر <span class="kbd">curl … | sh</span> ينفّذ كوداً من الإنترنت.</strong> لا تشغّل أمراً لا تعرف مصدره، وتأكد من الرابط حرفياً.</li>
       <li><strong>خذ ملفات IPA من المستودعات الأصلية</strong> للمطورين، لا من مواقع إعادة رفع.</li>
+      <li><strong>ملف الانتقال مشفّر بكلمة مرور:</strong> لا ترسله ولا تحفظه مع كلمته، واحذفه بعد الاستخدام.</li>
       <li><strong>SideInstaller (الطريقة القديمة):</strong> فقط من <span class="kbd">sideinstaller.net</span>. يوجد موقع مزيّف <span class="kbd">sideinstaller.com</span> يُعتقد أنه يوزّع برامج خبيثة.</li>
     </ul>
   </div>
@@ -905,32 +918,36 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   <h2>أسئلة متكررة</h2>
   <div class="faq">
     <details>
-      <summary>هل أحتاج Open Minis؟</summary>
-      <div class="a">لا للطريقة الحالية: BariStore يعمل داخل rootshell فقط. أما إذا كان Open Minis مثبَّتاً عندك من قبل، فتقدر تستخدم <a href="#steps" data-open-tab="minis">تبويب «الطريقة القديمة»</a> وتثبّت SideStore عبر siboot.</div>
+      <summary>هل أحتاج Open Minis أو rootshell؟</summary>
+      <div class="a">لا. الطريقة الحالية تستخدم <strong>a-Shell</strong> فقط. Open Minis مطلوب للطريقة القديمة (SideInstaller) إن كان مثبَّتاً عندك، وrootshell لم يعد يثبّت BariStore بعد إصدار 1.0.18.</div>
+    </details>
+    <details>
+      <summary>أنا على BariStore في rootshell — هل يتوقف؟</summary>
+      <div class="a">لا، يستمر بالعمل والتحديث إلى 1.2.4. لكن التثبيت الجديد صار من a-Shell فقط، وفيه خيار <strong>Switch to a-Shell</strong> ينقل كل شيء بملف مشفّر.</div>
     </details>
     <details>
       <summary>هل أحتاج جيلبريك أو كمبيوتر؟</summary>
       <div class="a">لا. كل شيء على الجهاز: الاقتران والتوقيع والتثبيت. الكمبيوتر مطلوب فقط على أنظمة أقدم من iOS 27 (ملف اقتران مرة واحدة).</div>
     </details>
     <details>
-      <summary>لماذا يفتح المتجر في Safari؟</summary>
-      <div class="a">لأن BariStore برنامج WebAssembly يعمل في rootshell، ويعرض واجهته كصفحة محلية على الجهاز. Safari هو النافذة فقط، والصفحة لا تصل للإنترنت.</div>
+      <summary>ليش المتجر يفتح داخل a-Shell مو في Safari؟</summary>
+      <div class="a">لأن BariStore يعمل داخل Python في a-Shell، ويعرض صفحته في متصفح a-Shell الداخلي. الصفحة محلية على الجهاز ولا تصل للإنترنت.</div>
     </details>
     <details>
-      <summary>BariStore يختفي بعد دقائق — مشكلة؟</summary>
-      <div class="a">لا، هذا سلوك مقصود: يخرج بعد ٣ دقائق بلا استخدام. اكتب <span class="kbd">baristore</span> في rootshell ليعود. زر ⏻ يوقفه فوراً.</div>
+      <summary>وش الفرق بين a-Shell وa-Shell mini؟</summary>
+      <div class="a">mini نفس التطبيق بدون الحزم الكبيرة (TeX، clang، Node، بايثون العلمي) — حجمه ٣٨٠MB بدل ٢.٢GB. BariStore يعمل على الاثنين.</div>
     </details>
     <details>
       <summary>هل يحتل خانة من حدّ الثلاثة تطبيقات؟</summary>
-      <div class="a">لا. يعمل داخل rootshell (تطبيق من App Store)، فلا يُحسب من خانات حسابك المجاني.</div>
+      <div class="a">لا. يعمل داخل a-Shell (تطبيق من App Store)، فلا يُحسب من خانات حسابك المجاني.</div>
     </details>
     <details>
       <summary>لماذا تنتهي التطبيقات بعد ٧ أيام؟</summary>
-      <div class="a">لأن الشهادة مجانية وتصدر من حساب Apple ID عادي. الحل: التجديد الدوري من My Apps، أو حساب مطوّر مدفوع.</div>
+      <div class="a">لأن الشهادة مجانية وتصدر من حساب Apple ID عادي. الحل: <span class="kbd">baristore refresh</span> أو اختصار يومي، أو حساب مطوّر مدفوع.</div>
     </details>
     <details>
       <summary>ما الفرق بين BariStore وSideStore؟</summary>
-      <div class="a">SideStore متجر منفصل يُثبَّت على الشاشة ويحتل خانة، ويحتاج مُثبِّتاً (SideInstaller). BariStore يعمل داخل rootshell بلا خانة. الاثنان يقبلان ملفات IPA ومصادر متشابهة.</div>
+      <div class="a">SideStore متجر منفصل يُثبَّت على الشاشة ويحتل خانة، ويحتاج مُثبِّتاً (SideInstaller). BariStore يعمل داخل a-Shell بلا خانة. الاثنان يقبلان ملفات IPA ومصادر متشابهة.</div>
     </details>
     <details>
       <summary>هل يعمل على الآيباد؟</summary>
@@ -954,7 +971,8 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <ul>
       <li>BariStore (الموقع): <a href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">barismd.github.io/BariStore</a></li>
       <li>BariStore (الكود): <a href="https://github.com/barismd/BariStore" target="_blank" rel="noopener">github.com/barismd/BariStore</a></li>
-      <li>rootshell: <a href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">App Store</a> · <a href="https://github.com/kitknox/rootshell" target="_blank" rel="noopener">github.com/kitknox/rootshell</a></li>
+      <li>الانتقال من Minis/rootshell: <a href="https://github.com/barismd/BariStore/blob/main/docs/switching.md" target="_blank" rel="noopener">docs/switching.md</a></li>
+      <li>a-Shell: <a href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">App Store</a> · <a href="https://apps.apple.com/app/id1543537943" target="_blank" rel="noopener">a-Shell mini</a></li>
       <li>LocalDevVPN: <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">App Store</a></li>
       <li>SideInstaller (الطريقة القديمة): <a href="https://sideinstaller.net/install.html" target="_blank" rel="noopener">sideinstaller.net</a></li>
       <li>SideStore: <a href="https://docs.sidestore.io" target="_blank" rel="noopener">docs.sidestore.io</a></li>
@@ -970,7 +988,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <div class="foot">
       <div class="about">
         <strong>توقيع بلا كمبيوتر</strong> — دليل عربي غير رسمي، يشرح أدوات مفتوحة المصدر
-        طوّرها آخرون. لا علاقة له بأبل ولا بـ BariStore ولا بـ rootshell ولا بـ SideStore،
+        طوّرها آخرون. لا علاقة له بأبل ولا بـ BariStore ولا بـ a-Shell ولا بـ SideStore،
         ولا يقدّم أي ملفات أو شهادات. المعلومات تُراجع يدوياً وقد تتغيّر بسرعة.
       </div>
       <nav>
@@ -982,7 +1000,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       </nav>
     </div>
     <p class="fine">
-      آخر مراجعة: ٢٩ نوفمبر ٢٠٢٦ · يطابق BariStore 1.2.0 وrootshell 1.0.16-178 · استخدم Apple ID فرعياً دائماً.
+      آخر مراجعة: ٣ ديسمبر ٢٠٢٦ · يطابق BariStore 1.3.3 وa-Shell 2.4.0 · استخدم Apple ID فرعياً دائماً.
     </p>
   </div>
 </footer>
