@@ -337,6 +337,16 @@ td:first-child{direction:ltr; text-align:start; font-family:var(--mono); font-si
 .panel.danger li::marker{color:var(--danger)}
 .panel .note{font-size:14px; color:var(--muted); margin-block-start:10px}
 
+/* ---------- alternative (mini steps) ---------- */
+.mini-steps{margin:12px 0 0; padding-inline-start:20px; color:var(--muted); font-size:15px; line-height:1.8}
+.mini-steps li{margin-block:4px}
+.mini-steps li::marker{color:var(--accent); font-weight:800}
+.alt-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-block-end:6px}
+.alt-head .badge{
+  font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px;
+  background:rgba(255,200,97,.14); color:var(--warn); border:1px solid rgba(255,200,97,.35);
+}
+
 /* ---------- timeline ---------- */
 .timeline{list-style:none; margin:22px 0 0; padding:0; position:relative}
 .timeline::before{
@@ -430,6 +440,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <a class="lnk" href="#steps">الخطوات</a>
     <a class="lnk" href="#what">ماذا يفعل</a>
     <a class="lnk" href="#change">ما تغيّر</a>
+    <a class="lnk" href="#zeus">بديل</a>
     <a class="lnk" href="#faq">أسئلة</a>
     <a class="gh" href="https://github.com/barismd/BariStore" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -889,6 +900,56 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   </div>
 </section>
 
+<!-- ===== zeus alternative ===== -->
+<section id="zeus" class="wrap">
+  <h2>بديل: Zeus عبر iSH</h2>
+  <div class="alt-head">
+    <p style="color:var(--muted); max-width:65ch">
+      طريقة ثانية تعمل على الجهاز بدون كمبيوتر (iOS 27+)، بحساب Apple مجاني. توقّعها مختلف:
+      تعتمد على تطبيق مغلق المصدر، لذلك نعرضها <strong>كمعلومة، لا كتوصية</strong>.
+    </p>
+    <span class="badge">غير موصى به رسمياً</span>
+  </div>
+
+  <div class="panel">
+    <h3>المتطلبات</h3>
+    <ul>
+      <li><strong>iOS 27 أو أحدث</strong> — على 26 وأقدم يحتاج Zeus Desktop مرة واحدة للاقتران.</li>
+      <li><a href="https://apps.apple.com/app/id1436902243" target="_blank" rel="noopener">iSH Shell</a> + <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> — مجانيان.</li>
+      <li>حساب Apple مجاني، ووضع المطوّر مفعّل، وWi-Fi.</li>
+      <li>السماح لـ iSH بـ«الشبكة المحلية» و«الموقع» (يُبقي أداة التثبيت تعمل أثناء الإعدادات).</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>الأمر (في iSH)</h3>
+    <div class="cmd">
+      <code>apk add -U -q curl && curl -fsSLo zeus "https://install.getzeus.app/probe/zeus?b=4" && chmod +x zeus && ./zeus</code>
+      <button class="copy" type="button">نسخ</button>
+    </div>
+    <ol class="mini-steps">
+      <li>شغّل <strong>LocalDevVPN</strong> واضغط Connect.</li>
+      <li>افتح <strong>iSH</strong>، والصق الأمر واضغط Return.</li>
+      <li>سجّل الدخول بحساب Apple داخل أداة التثبيت، وأدخل رمز التحقق.</li>
+      <li>أوقف Wi-Fi ثم شغّله عند الطلب، ثم الإعدادات › وضع المطوّر › <strong>Pair with Zeus</strong> وأدخل الرمز.</li>
+      <li>اضغط <strong>Install</strong>، وابقِ iSH مفتوحاً حتى تنتهي.</li>
+      <li>الإعدادات › عام › VPN وإدارة الجهاز › حسابك › <strong>Trust</strong>.</li>
+      <li>افتح Zeus، وسجّل الدخول جاهز — والتجديد من داخله بعد ذلك.</li>
+    </ol>
+    <p class="note">Zeus وzContainer يأخذان <strong>خانتين من الثلاث</strong>، والشهادة المجانية ٧ أيام. تطبيقات zContainer لا تُحسب.</p>
+  </div>
+
+  <div class="panel danger">
+    <h3>⚠️ تحذير وإخلاء مسؤولية</h3>
+    <ul>
+      <li><strong>Zeus وzinstall مغلقا المصدر.</strong> الأمر ينزّل ثنائياً من <span class="kbd">install.getzeus.app</span> ويشغّله بلا checksum معلن — أنت تمنحه ثقة كاملة بحساب Apple ID.</li>
+      <li><strong>مكتبتهم تحتوي أدوات جيلبريك وتطبيقات معدّلة</strong> (مثل unc0ver وHappy Chick وiPoGo). لا تستخدم المكتبة، واقتصر على توقيع ملفات IPA تملكها.</li>
+      <li>طريقة «Zeus Installer» من Safari <strong>شهادتها ملغاة</strong> حالياً — لا تعتمد عليها.</li>
+      <li><strong>إخلاء مسؤولية:</strong> هذه الصفحة لا تتحقق من Zeus ولا تتبنّاه، ولا تتحمل أي مسؤولية عن تقييد حسابك، أو فقدان بيانات، أو ضرر ناتج عن استخدامه. استخدمه على مسؤوليتك وبحساب فرعي فقط.</li>
+    </ul>
+  </div>
+</section>
+
 <!-- ===== limits ===== -->
 <section id="limits" class="wrap">
   <h2>الحدود التي تفرضها أبل</h2>
@@ -986,6 +1047,8 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <li>الانتقال من Minis/rootshell: <a href="https://github.com/barismd/BariStore/blob/main/docs/switching.md" target="_blank" rel="noopener">docs/switching.md</a></li>
       <li>a-Shell: <a href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">App Store</a> · <a href="https://apps.apple.com/app/id1543537943" target="_blank" rel="noopener">a-Shell mini</a></li>
       <li>LocalDevVPN: <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">App Store</a></li>
+      <li>iSH: <a href="https://apps.apple.com/app/id1436902243" target="_blank" rel="noopener">App Store</a> · <a href="https://github.com/ish-app/ish" target="_blank" rel="noopener">GitHub</a></li>
+      <li>Zeus (بديل): <a href="https://getzeus.app/ar/" target="_blank" rel="noopener">getzeus.app</a> · <a href="https://getzeus.app/ar/news/install-with-ish/" target="_blank" rel="noopener">طريقة iSH</a></li>
       <li>SideInstaller (الطريقة القديمة): <a href="https://sideinstaller.net/install.html" target="_blank" rel="noopener">sideinstaller.net</a></li>
       <li>SideStore: <a href="https://docs.sidestore.io" target="_blank" rel="noopener">docs.sidestore.io</a></li>
       <li>LiveContainer: <a href="https://github.com/LiveContainer/LiveContainer" target="_blank" rel="noopener">github.com/LiveContainer/LiveContainer</a></li>
