@@ -942,6 +942,84 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   </div>
 </section>
 
+<!-- ===== ipadn ===== -->
+<section id="ipadn" class="wrap">
+  <h2>أدوات أخرى: iPadn</h2>
+  <p style="color:var(--muted); max-width:72ch">
+    iPadn تطبيق مختلف عن أدوات التوقيع: وظيفته البحث عن تطبيقات App Store <strong>التي تملكها</strong> وتنزيلها،
+    بما فيها الإصدارات القديمة والتطبيقات المسحوبة، مع دعم TestFlight ومقارنة الأسعار بين المناطق.
+    نضيفه هنا كمعلومة لمن يحتاجه — لا كتوصية، ولا كبديل لـ BariStore.
+  </p>
+
+  <div class="panel">
+    <h3>ما يفعله</h3>
+    <ul>
+      <li><strong>تنزيل ما تملكه:</strong> بحث وتنزيل تطبيقات App Store بحسابك، مع إدارة التحميلات.</li>
+      <li><strong>إصدارات قديمة ومسحوبة:</strong> الرجوع لنسخة أقدم أو تطبيق أُزيل من المتجر.</li>
+      <li><strong>TestFlight (تجريبي):</strong> إدارة نسخ الاختبار وتثبيتها.</li>
+      <li><strong>مقارنة أسعار:</strong> أسعار التطبيقات والاشتراكات بين ١٧٧ منطقة.</li>
+      <li><strong>تثبيت أصلي (Native Install):</strong> عبر خدمة النظام، فيتعرّف App Store على التطبيق ويحدّثه.</li>
+      <li>واجهة عربية، ويتطلب iOS 16 أو أحدث.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>التثبيت الأصلي بدون تبديل LocalDevVPN</h3>
+    <p style="color:var(--muted); font-size:15.3px">
+      iOS يشغّل VPN واحداً فقط. إن كنت تستخدم أداة proxy دائماً، يمكنك تمرير <span class="kbd">10.7.0.1</span>
+      (عنوان الآيفون المحلي) داخل نفق الأداة وإرجاعه إلى الجهاز نفسه، فتعمل مع iPadn بلا LocalDevVPN.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الأداة</th><th>الإعداد</th></tr></thead>
+        <tbody>
+          <tr><td>Shadowrocket</td><td>Settings › Other › Include Route&nbsp;<span class="kbd">10.7.0.1/32</span></td></tr>
+          <tr><td>Egern</td><td>Settings › Virtual Interface › Hairpin Addresses → <span class="kbd">10.7.0.1</span> (أو <span class="kbd">vif_hairpin_addresses</span>)</td></tr>
+          <tr><td>Karing 1.2.4.862+</td><td>Settings › TUN › Loopback Address → <span class="kbd">10.7.0.1</span></td></tr>
+          <tr><td>Loon 3.5.3 (1007)+</td><td><span class="kbd">include-tun = 10.7.0.1/32</span> + <span class="kbd">[IP Rewrite] 10.7.0.1 = reflect</span></td></tr>
+          <tr><td>Surge 5.23.0+</td><td><span class="kbd">tun-included-routes</span> + <span class="kbd">10.7.0.1 = reflect</span> (وضع VIF)</td></tr>
+          <tr><td>Quantumult X</td><td><span class="kbd">reflected_routes = 10.7.0.1/32</span> تحت <span class="kbd">[general]</span></td></tr>
+          <tr><td>Stash / Clash Mi</td><td><span class="kbd">tun.loopback-address: [10.7.0.1]</span></td></tr>
+          <tr><td>sing-box 1.12.0+</td><td><span class="kbd">"loopback_address": ["10.7.0.1"]</span> في tun inbound</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">بعد التعديل: أعد توصيل الأداة، ثم iPadn › Account › Settings › Installation › Native Install › <strong>Check Connection</strong> على Wi-Fi.</p>
+    <details class="box">
+      <summary>ملاحظات قبل التجربة</summary>
+      <div class="inner">
+        <p>أسماء الخيارات تختلف بين إصدارات الأدوات — إن لم تجد الخيار، راجع إصدارك بدل تطبيق إعداد لا تعرفه.</p>
+        <p>أوقف «include-all-networks» إن كان مفعّلاً، وقد يسبب IPv6 تعارضاً. على الشبكة الخلوية قد يفشل الفحص — ارجع لـ Wi-Fi أو لـ LocalDevVPN.</p>
+        <p>الاقتران ما زال مطلوباً مرة واحدة: على iOS 27 برمز من ٦ أرقام داخل الجهاز، وعلى 17.4–26 بملف RPPairing من كمبيوتر.</p>
+        <p>لا تستورد وحدات/ملفات إعداد جاهزة من مصادر مجهولة — عدّل إعدادك بنفسك.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="panel danger">
+    <h3>⚠️ شروط المطور وإخلاء المسؤولية</h3>
+    <ul>
+      <li><strong>الترخيص:</strong> GPL-2.0-or-later — يحق لك الاستخدام والتعديل وإعادة التوزيع، والنسخ المعدّلة تُنشر بنفس الرخصة.</li>
+      <li><strong>التوزيع تغيّر:</strong> المستودع العام مؤرشف عند <strong>v2.3.5</strong>. من 2.3.6 أصبحت النسخ والكود تُسلَّم عبر <strong>Afdian</strong> (دفعة واحدة) أو USDT و<b>@ipadn_bot</b> — رغم أن الرخصة GPL.</li>
+      <li><strong>شروط المطور:</strong> غير تابع لأبل، وللاستخدام مع التطبيقات والنسخ التجريبية <strong>المرخّصة لك قانوناً فقط</strong>، والمسؤولية عن تقييد الحساب أو فقدان البيانات على المستخدم.</li>
+      <li><strong>إخلاء مسؤوليتنا:</strong> هذه الصفحة غير تابعة لمطوّر iPadn ولا تتحقق من الكود أو الإصدارات. الشرح هنا اجتهادي، وأي استخدام على مسؤوليتك وحدك.</li>
+      <li><strong>توجيه <span class="kbd">10.7.0.1</span> يجب أن يكون loopback/reflect محلياً.</strong> أي قاعدة توجّهه إلى سيرفر بعيد قد تعرّض خدمة الاقتران ورموزها للخطر.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>الروابط</h3>
+    <ul>
+      <li>GitHub: <a href="https://github.com/mengangs/ipadn" target="_blank" rel="noopener">github.com/mengangs/ipadn</a> (آخر نسخة عامة 2.3.5)</li>
+      <li>الإصدارات: <a href="https://github.com/mengangs/ipadn/releases" target="_blank" rel="noopener">github.com/mengangs/ipadn/releases</a></li>
+      <li>الشرح الإنجليزي: <a href="https://github.com/mengangs/ipadn/blob/main/README_EN.md" target="_blank" rel="noopener">README_EN.md</a></li>
+      <li>الترخيص: <a href="https://github.com/mengangs/ipadn/blob/main/LICENSE" target="_blank" rel="noopener">GPL-2.0</a></li>
+      <li>قناة المطور: <a href="https://t.me/ipadn_official" target="_blank" rel="noopener">t.me/ipadn_official</a></li>
+      <li>النسخ الحديثة والدعم: <a href="https://afdian.com/a/mengangs" target="_blank" rel="noopener">afdian.com/a/mengangs</a> · <a href="https://t.me/ipadn_bot" target="_blank" rel="noopener">@ipadn_bot</a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ===== limits ===== -->
 <section id="limits" class="wrap">
   <h2>الحدود التي تفرضها أبل</h2>
@@ -1064,6 +1142,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
         <a href="#limits">الحدود</a>
         <a href="#safety">الأمان</a>
         <a href="#faq">أسئلة</a>
+        <a href="#ipadn">iPadn</a>
         <a href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">المصدر الرسمي</a>
       </nav>
     </div>
