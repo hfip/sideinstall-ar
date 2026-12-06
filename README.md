@@ -30,9 +30,9 @@ git add -A && git commit -m "update" && git push
 
 GitHub Pages يبني من فرع `master` وينشر خلال دقيقة تقريباً.
 
-## ما تم التحقق منه (٣ ديسمبر ٢٠٢٦)
+## ما تم التحقق منه (٦ ديسمبر ٢٠٢٦)
 
-- **BariStore 1.3.3** (٣ ديسمبر) يعمل في **a-Shell / a-Shell mini** (2.4.0)، وأمر التثبيت:
+- **BariStore 1.3.5** (٦ ديسمبر) يعمل في **a-Shell / a-Shell mini** (2.4.0)، وبواجهة عربية ضمن ٩ لغات (منذ 1.3.4)، وأمر التثبيت:
   `curl -fsSL https://barismd.github.io/BariStore/install.sh | sh` ثم `baristore`.
 - **rootshell 1.0.18** أزال بيئة WebAssembly التي كان BariStore يحتاجها → التثبيت من rootshell متوقف.
 - نسخ BariStore القديمة تستمر (Minis 1.1.3 / rootshell 1.2.4) وفيها **Switch to a-Shell** لنقل كل شيء بملف مشفّر.

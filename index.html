@@ -449,9 +449,9 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="m4 12.5 5 5L20 6.5"/>
     </svg>
-    <p><b>تحديث ٣ ديسمبر:</b> انتقل BariStore إلى <strong>a-Shell</strong> (الإصدار 1.3.3). التطبيق
-    <strong>rootshell 1.0.18</strong> أزال بيئة WebAssembly التي كان يحتاجها، فلم يعد التثبيت منه ممكناً.
-    <a href="#steps" data-open-tab="bari">الخطوات الجديدة</a> · <a href="#change">ما الذي تغيّر؟</a></p>
+    <p><b>تحديث ٦ ديسمبر:</b> <strong>BariStore 1.3.5</strong> يعمل داخل <strong>a-Shell</strong>، وبواجهة
+    <strong>عربية كاملة</strong>. أما <strong>rootshell 1.0.18</strong> فقد أزال بيئة WebAssembly التي كان يحتاجها، فلم يعد التثبيت منه ممكناً.
+    <a href="#steps" data-open-tab="bari">الخطوات</a> · <a href="#change">ما الذي تغيّر؟</a></p>
   </div>
 </div>
 
@@ -470,7 +470,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
         <a class="btn btn-primary" href="#steps">ابدأ الخطوات</a>
         <a class="btn btn-ghost" href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">المصدر الرسمي ↗</a>
       </div>
-      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.3.3</strong> + <strong>a-Shell 2.4.0</strong> · آخر مراجعة: ٣ ديسمبر ٢٠٢٦</p>
+      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.3.5</strong> + <strong>a-Shell 2.4.0</strong> · آخر مراجعة: ٦ ديسمبر ٢٠٢٦</p>
     </div>
 
     <div class="term" aria-hidden="true">
@@ -811,7 +811,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <p>تشغيل المحاكيات والتطبيقات التي تحتاج JIT، من داخل المتجر أو بأمر <span class="kbd">baristore openjit</span>.</p>
     </div>
     <div class="pick">
-      <h3>LiveContainer 2 و3</h3>
+      <h3>LiveContainer 2/3</h3>
       <p>أرسل أي تطبيق أو IPA إلى LiveContainer، وشغّل أكثر من تطبيق داخل حاوية واحدة.</p>
     </div>
     <div class="pick">
@@ -829,6 +829,14 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <div class="pick">
       <h3>بلا سيرفر</h3>
       <p>لا حسابات ولا تحليلات. المفاتيح وملف الاقتران يبقون داخل مجلد a-Shell.</p>
+    </div>
+    <div class="pick">
+      <h3>واجهة عربية <span class="tag good">جديد</span></h3>
+      <p>المتجر والصفحة بالعربية (RTL) ضمن تسع لغات. يتبع لغة الجهاز، أو تختارها من أول صفحة في الإعداد أو من Options.</p>
+    </div>
+    <div class="pick">
+      <h3>بلاغات واقتراحات</h3>
+      <p>من <strong>Help</strong>: «Report a problem» و«Request or suggestion» يفتحان بلاغاً على GitHub مع السجل — دون Apple ID أو أسماء.</p>
     </div>
   </div>
 </section>
@@ -860,6 +868,10 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <span class="when">٣ ديسمبر ٢٠٢٦</span>
       <span class="what">BariStore 1.3.3 ينتقل إلى a-Shell <span>— Python 3.13 داخل التطبيق، والطريقة تعود للعمل.</span></span>
     </li>
+    <li class="done">
+      <span class="when">٦ ديسمبر ٢٠٢٦</span>
+      <span class="what">BariStore 1.3.5 <span>— واجهة عربية (RTL) وتسع لغات، وأداء أفضل مع المصادر الكبيرة.</span></span>
+    </li>
   </ul>
 
   <div class="cmp">
@@ -869,7 +881,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <ul>
         <li>متجر كامل يعمل داخل a-Shell — لا يحتاج Open Minis ولا rootshell.</li>
         <li>لا يحتل أي خانة من الثلاث.</li>
-        <li>نسخة 1.3.3: ناضجة عملياً، لكن ما زالت تتغير بسرعة.</li>
+        <li>نسخة 1.3.5: ناضجة عملياً، وبواجهة عربية، لكن ما زالت تتغير بسرعة.</li>
       </ul>
       <a class="btn-card" href="#steps" data-open-tab="bari">افتح خطوات الطريقة الحالية ←</a>
     </div>
@@ -1081,6 +1093,14 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   <h2>أسئلة متكررة</h2>
   <div class="faq">
     <details>
+      <summary>هل BariStore عربي؟</summary>
+      <div class="a">نعم، منذ الإصدار 1.3.4: الواجهة والصفحة بالعربية (RTL) ضمن تسع لغات. يتبع لغة الجهاز تلقائياً، ويمكنك اختيار العربية من أول صفحة في الإعداد أو من Options.</div>
+    </details>
+    <details>
+      <summary>ما الجديد في 1.3.5؟</summary>
+      <div class="a">أداء أفضل مع المصادر الكبيرة (بلا تعليق)، واستبعاد شرائح 32-bit غير المستخدمة. وقبله في 1.3.4: تسع لغات، قسم Help، خيار «Use main profile» لتوقيع الإضافات، وواجهة أسرع.</div>
+    </details>
+    <details>
       <summary>هل أحتاج Open Minis أو rootshell؟</summary>
       <div class="a">لا. الطريقة الحالية تستخدم <strong>a-Shell</strong> فقط. Open Minis مطلوب للطريقة القديمة (SideInstaller) إن كان مثبَّتاً عندك، وrootshell لم يعد يثبّت BariStore بعد إصدار 1.0.18.</div>
     </details>
@@ -1167,7 +1187,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       </nav>
     </div>
     <p class="fine">
-      آخر مراجعة: ٣ ديسمبر ٢٠٢٦ · يطابق BariStore 1.3.3 وa-Shell 2.4.0 · استخدم Apple ID فرعياً دائماً ·
+      آخر مراجعة: ٦ ديسمبر ٢٠٢٦ · يطابق BariStore 1.3.5 وa-Shell 2.4.0 · استخدم Apple ID فرعياً دائماً ·
       <a class="foot-name" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener" aria-label="Abdullah on Telegram">Abdullah</a>
     </p>
   </div>
