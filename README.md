@@ -30,11 +30,13 @@ git add -A && git commit -m "update" && git push
 
 GitHub Pages يبني من فرع `master` وينشر خلال دقيقة تقريباً.
 
-## ما تم التحقق منه (٦ ديسمبر ٢٠٢٦)
+## ما تم التحقق منه (١٥ ديسمبر ٢٠٢٦)
 
-- **BariStore 1.3.5** (٦ ديسمبر) يعمل في **a-Shell / a-Shell mini** (2.4.0)، وبواجهة عربية ضمن ٩ لغات (منذ 1.3.4)، وأمر التثبيت:
+- **BariStore 1.4.4** (١٢ ديسمبر) يعمل في **a-Shell / a-Shell mini** (2.4.0)، وبواجهة عربية ضمن ١١ لغة (منذ 1.3.4)، وأمر التثبيت:
   `curl -fsSL https://barismd.github.io/BariStore/install.sh | sh` ثم `baristore`.
-- **rootshell 1.0.18** أزال بيئة WebAssembly التي كان BariStore يحتاجها → التثبيت من rootshell متوقف.
+- **BariStore 1.4.x**: صفحة جديدة، تطبيقات LiveContainer بـJIT، JIT scripts، توقيع بشهادة `.p12`، `.bscert` بين الأجهزة، مصدر رسمي يُبنى كل ساعة، `baristore openjit lc`، و1.4.3 أوقف إصدار نسخ جديدة لـ Minis/rootshell.
+- **LocalDevVPN أُزيل من App Store**؛ البديل الرسمي **Clash Mi** مع ملف `https://barismd.github.io/BariStore/loopback.yaml` (أو أي VPN loopback آخر / LocalDevVPN إن كان مثبتاً).
+- **rootshell 1.0.18** أزال بيئة WebAssembly التي كان BariStore يحتاجها → التثبيت من rootshell متوقف (وآخر إصدار 1.2.4 يتوقف عنده).
 - نسخ BariStore القديمة تستمر (Minis 1.1.3 / rootshell 1.2.4) وفيها **Switch to a-Shell** لنقل كل شيء بملف مشفّر.
 - **Open Minis** ما زال مسحوباً من App Store (404 + lookup صفر نتائج).
 - **SideInstaller 2.2.0** يعمل فقط لمن عنده Open Minis؛ وsiboot ما زال على مسار Minis.
@@ -61,7 +63,7 @@ GitHub Pages يبني من فرع `master` وينشر خلال دقيقة تقر
 
 - **الألوان:** متغيرات `:root` في أول ملف CSS (`--accent`, `--accent-2`, `--brand`).
 - **الاسم:** ابحث عن `توقيع بلا كمبيوتر`.
-- **التاريخ والإصدار:** `٣ ديسمبر ٢٠٢٦` و`1.3.3`.
+- **التاريخ والإصدار:** `١٥ ديسمبر ٢٠٢٦` و`1.4.4`.
 - **شريط الحالة:** `<div class="notice ok">` وقسم `#change`.
 - **الأوامر:** أي `<div class="cmd"><code>…</code><button class="copy">` يعمل تلقائياً.
 

@@ -449,8 +449,9 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="m4 12.5 5 5L20 6.5"/>
     </svg>
-    <p><b>تحديث ٦ ديسمبر:</b> <strong>BariStore 1.3.5</strong> يعمل داخل <strong>a-Shell</strong>، وبواجهة
-    <strong>عربية كاملة</strong>. أما <strong>rootshell 1.0.18</strong> فقد أزال بيئة WebAssembly التي كان يحتاجها، فلم يعد التثبيت منه ممكناً.
+    <p><b>تحديث ١٥ ديسمبر:</b> <strong>BariStore 1.4.4</strong> — صفحة جديدة، تطبيقات <strong>LiveContainer</strong> بـJIT،
+    توقيع بالشهادات، وواجهة <strong>عربية</strong>. والأهم: <strong>LocalDevVPN أُزيل من App Store</strong>،
+    فصار البديل <strong>Clash Mi</strong> مع ملف loopback من BariStore.
     <a href="#steps" data-open-tab="bari">الخطوات</a> · <a href="#change">ما الذي تغيّر؟</a></p>
   </div>
 </div>
@@ -470,7 +471,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
         <a class="btn btn-primary" href="#steps">ابدأ الخطوات</a>
         <a class="btn btn-ghost" href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">المصدر الرسمي ↗</a>
       </div>
-      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.3.5</strong> + <strong>a-Shell 2.4.0</strong> · آخر مراجعة: ٦ ديسمبر ٢٠٢٦</p>
+      <p class="meta">يشرح هذا الدليل <strong>BariStore 1.4.4</strong> + <strong>a-Shell 2.4.0</strong> · آخر مراجعة: ١٥ ديسمبر ٢٠٢٦</p>
     </div>
 
     <div class="term" aria-hidden="true">
@@ -498,7 +499,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 <section id="need" class="wrap">
   <div class="need">
     <div><b>النظام</b>iOS 27 أو أحدث<small>بدون كمبيوتر نهائياً</small></div>
-    <div><b>التطبيقات</b><a href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">a-Shell</a> + <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a><small>مجانيان من App Store</small></div>
+    <div><b>التطبيقات</b><a href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">a-Shell</a> + <a href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noopener">Clash Mi</a><small>مجانيان من App Store</small></div>
     <div><b>الحساب</b>Apple ID فرعي<small>مُفضّل ألا يكون حسابك الأساسي</small></div>
     <div><b>الشبكة</b>Wi-Fi + وضع المطوّر<small>الواي فاي مطلوب في البداية</small></div>
   </div>
@@ -540,18 +541,21 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
             <span class="txt"><b>a-Shell</b><small>يُشغّل BariStore · ‏2.2GB (أو mini بحجم 380MB)</small></span>
             <span class="get">تحميل</span>
           </a>
-          <a class="app-btn" href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">
+          <a class="app-btn" href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noopener">
             <span class="ico" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3 4.5 6v5.6c0 4.2 3.1 8 7.5 8.9 4.4-.9 7.5-4.7 7.5-8.9V6L12 3Z"/><path d="m9 12 2 2 4-4.2"/>
               </svg>
             </span>
-            <span class="txt"><b>LocalDevVPN</b><small>نفق محلي يعيد الآيفون إلى نفسه</small></span>
+            <span class="txt"><b>Clash Mi</b><small>نفق loopback محلي يعيد الآيفون إلى نفسه</small></span>
             <span class="get">تحميل</span>
           </a>
         </div>
         <p style="margin-block-start:8px; font-size:14px">
           ما تبي a-Shell الكامل؟ <a href="https://apps.apple.com/app/id1543537943" target="_blank" rel="noopener">a-Shell mini</a> يعمل بنفس الطريقة وبحجم أصغر.
+        </p>
+        <p style="margin-block-start:6px; font-size:14px; color:var(--muted)">
+          <strong>LocalDevVPN أُزيل من App Store.</strong> إن كان مثبتاً عندك من قبل فيستمر بالعمل، وأي VPN loopback آخر يكفي.
         </p>
       </div>
     </article>
@@ -566,8 +570,15 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 
     <article class="step">
       <div class="body">
-        <h3>شغّل LocalDevVPN</h3>
-        <p>على Wi-Fi، افتح <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
+        <h3>أضف ملف loopback في Clash Mi</h3>
+        <p>افتح صفحة BariStore الرسمية <a href="https://barismd.github.io/BariStore/#loopback" target="_blank" rel="noopener">barismd.github.io/BariStore</a> واضغط <strong>Add to Clash Mi</strong> ثم <strong>Add</strong>. أو يدوياً في Clash Mi: <strong>Add Profile Link</strong> بالرابط:</p>
+        <div class="cmd">
+          <code>https://barismd.github.io/BariStore/loopback.yaml</code>
+          <button class="copy" type="button">نسخ</button>
+        </div>
+        <p style="margin-block-start:8px">اختر الملف واضغط <strong>Connect</strong> وأبقه متصلاً. الملف يعيد ما يُرسل إلى <span class="kbd">10.7.0.1</span> إلى الجهاز نفسه، والباقي يمر طبيعياً.</p>
+        <p style="margin-block-start:6px">على Wi-Fi، وأوقف أي VPN آخر — iOS يشغّل VPN واحداً فقط. وبعد التثبيت تجده أيضاً في BariStore: <strong>Options › Loopback VPN</strong> لإضافته بضغطة.</p>
+        <p style="margin-block-start:6px; font-size:14px; color:var(--muted)">عندك LocalDevVPN مثبَّت من قبل؟ يكفي أن تضغط Connect فيه. وأي VPN loopback آخر يعمل كذلك.</p>
       </div>
     </article>
 
@@ -593,7 +604,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <article class="step">
       <div class="body">
         <h3>اكتب <span class="kbd">baristore</span></h3>
-        <p>تفتح صفحة المتجر داخل متصفح a-Shell، وترشدك خطوة بخطوة: LocalDevVPN، وضع المطوّر، الاقتران، ثم حساب Apple ID.</p>
+        <p>تفتح صفحة المتجر داخل متصفح a-Shell، وترشدك خطوة بخطوة: VPN الـloopback، وضع المطوّر، الاقتران، ثم حساب Apple ID.</p>
         <p style="margin-block-start:6px"><strong>أبقِ a-Shell مفتوحاً</strong> أثناء العمل — iOS يوقف التطبيقات في الخلفية.</p>
       </div>
     </article>
@@ -631,14 +642,16 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
           <span class="kbd">baristore refresh</span> يجدّد كل التطبيقات ·
           <span class="kbd">baristore update</span> يحدّث BariStore ·
           <span class="kbd">baristore openjit &lt;id&gt;</span> يفتح تطبيقاً بـ JIT ·
+          <span class="kbd">baristore openjit lc &lt;id&gt;</span> يفتح تطبيق LiveContainer بـ JIT ·
           <span class="kbd">baristore log</span> للسجل.
         </p>
         <details class="box">
           <summary>اختصار على الشاشة الرئيسية + تجديد يومي تلقائي</summary>
           <div class="inner">
-            <p><strong>فتح المتجر:</strong> في تطبيق Shortcuts: Connect LocalDevVPN › Wait 1s › <strong>Execute Command</strong> (a-Shell) بالأمر <span class="kbd">baristore</span> › Open the app: <strong>Yes</strong> › سمِّه BariStore › ⓘ › Add to Home Screen.</p>
-            <p><strong>تجديد كل التطبيقات:</strong> نفس الاختصار بأمر <span class="kbd">baristore refresh</span> وOpen the app: <strong>No</strong>.</p>
+            <p><strong>فتح المتجر:</strong> في تطبيق Shortcuts: <strong>Set VPN</strong> › Connect (Clash Mi) › <strong>Execute Command</strong> (a-Shell) بالأمر <span class="kbd">baristore</span> › Open the app: <strong>Yes</strong> › سمِّه BariStore › ⓘ › Add to Home Screen.</p>
+            <p><strong>تجديد كل التطبيقات:</strong> Set VPN › Connect (Clash Mi) › <strong>Execute Long Command</strong> (iOS 27) بالأمر <span class="kbd">baristore refresh</span> › Show Notification. هذا يعمل في الخلفية ولا يتوقف بعد ١٠ ثوانٍ.</p>
             <p><strong>تجديد يومي تلقائي:</strong> Shortcuts › Automation › Time of Day (يومياً) › Run Immediately › Run Shortcut: Refresh all.</p>
+            <p>التفاصيل الرسمية: <a href="https://github.com/barismd/BariStore/blob/main/docs/shortcut.md" target="_blank" rel="noopener">docs/shortcut.md</a>.</p>
           </div>
         </details>
       </div>
@@ -697,7 +710,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
           <details class="box">
             <summary>الخيار غير موجود في الإعدادات؟</summary>
             <div class="inner">
-              <p>شغّل <strong>LocalDevVPN</strong>، ثم في Open Minis › أيقونة الكونسول › <strong>Shell Terminal</strong> نفّذ:</p>
+              <p>شغّل VPN الـloopback (LocalDevVPN إن كان مثبتاً، أو Clash Mi مع ملف BariStore)، ثم في Open Minis › أيقونة الكونسول › <strong>Shell Terminal</strong> نفّذ:</p>
               <div class="cmd">
                 <code>wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh -s developer-mode</code>
                 <button class="copy" type="button">نسخ</button>
@@ -710,8 +723,8 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
 
       <article class="step">
         <div class="body">
-          <h3>شغّل LocalDevVPN</h3>
-          <p>على Wi-Fi، افتح <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> واضغط <strong>Connect</strong>، وأبقه متصلاً. iOS يشغّل VPN واحداً فقط — أوقف أي VPN آخر.</p>
+          <h3>شغّل VPN الـloopback</h3>
+          <p>على Wi-Fi، شغّل <strong>LocalDevVPN</strong> إن كان مثبتاً عندك من قبل، أو <a href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noopener">Clash Mi</a> مع <a href="https://barismd.github.io/BariStore/loopback.yaml" target="_blank" rel="noopener">ملف loopback من BariStore</a> (Add Profile Link ثم Connect). أبقه متصلاً، وأوقف أي VPN آخر — iOS يشغّل VPN واحداً فقط.</p>
         </div>
       </article>
 
@@ -726,7 +739,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
           <details class="box">
             <summary>GitHub محجوب عندك؟ (الصين / إيران)</summary>
             <div class="inner">
-              <p>استخدم نسخة jsDelivr، ولكن <strong>شغّل VPN يوصل إلى GitHub وليس LocalDevVPN</strong>، لأن الأداة تحتاج تنزيل SideInstaller أولاً ثم تطلب منك التبديل إلى LocalDevVPN.</p>
+              <p>استخدم نسخة jsDelivr، ولكن <strong>شغّل VPN يوصل إلى GitHub وليس VPN الـloopback</strong>، لأن الأداة تحتاج تنزيل SideInstaller أولاً ثم تطلب منك التبديل إلى VPN الـloopback.</p>
               <div class="cmd">
                 <code>wget -qO- https://fastly.jsdelivr.net/gh/FrizzleM/siboot@main/minis/install.sh | sh</code>
                 <button class="copy" type="button">نسخ</button>
@@ -807,12 +820,24 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <p>التجديد يمدّد الشهادات فقط — بلا تنزيل أو توقيع أو رفع من جديد، ويحفظ بيانات التطبيقات.</p>
     </div>
     <div class="pick">
-      <h3>JIT بضغطة</h3>
-      <p>تشغيل المحاكيات والتطبيقات التي تحتاج JIT، من داخل المتجر أو بأمر <span class="kbd">baristore openjit</span>.</p>
+      <h3>JIT بضغطة <span class="tag good">جديد</span></h3>
+      <p>تشغيل المحاكيات والتطبيقات التي تحتاج JIT من المتجر أو بأمر <span class="kbd">baristore openjit</span> — وتطبيقات LiveContainer أيضاً بـ <span class="kbd">baristore openjit lc</span>.</p>
     </div>
     <div class="pick">
       <h3>LiveContainer 2/3</h3>
-      <p>أرسل أي تطبيق أو IPA إلى LiveContainer، وشغّل أكثر من تطبيق داخل حاوية واحدة.</p>
+      <p>أرسل أي تطبيق أو IPA إلى LiveContainer، وشغّل أكثر من تطبيق داخل حاوية واحدة. و<strong>My Apps › In LiveContainer</strong> يعرض تطبيقاتها وتحديثاتها ويفتحها بـ JIT بضغطة.</p>
+    </div>
+    <div class="pick">
+      <h3>JIT scripts <span class="tag good">جديد</span></h3>
+      <p>كل تطبيق يأخذ سكربت <span class="kbd">.js</span> الخاص به كما في StikDebug، وتستورد سكربتك من <strong>Options › JIT scripts</strong>.</p>
+    </div>
+    <div class="pick">
+      <h3>واجهة جديدة <span class="tag good">1.4</span></h3>
+      <p>تصميم بطريقة iOS نفسها: قوائم كبيرة، شريط تبويب عائم (وشريط جانبي على الآيباد)، Update all، وأخبار من مصادرك.</p>
+    </div>
+    <div class="pick">
+      <h3>مصدر BariStore الرسمي</h3>
+      <p>مصدر AltSource يُبنى كل ساعة (LiveContainer وSideStore وAltStore وغيرها)، مع Andarium وLinPad افتراضياً — بلا انتظار GitHub API.</p>
     </div>
     <div class="pick">
       <h3>أيقوناتك ومعرّفاتك</h3>
@@ -820,19 +845,23 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     </div>
     <div class="pick">
       <h3>شهادة بين جهازين</h3>
-      <p>صدّر الشهادة من الآيفون واستوردها في الآيباد (أو العكس) بنفس الحساب.</p>
+      <p>صدّر الشهادة كملف <span class="kbd">.bscert</span> (AirDrop يحوّلها إلى Files) واستوردها في الآيباد (أو العكس) بنفس الحساب.</p>
     </div>
     <div class="pick">
-      <h3>شهادات Enterprise</h3>
-      <p>تفضّل شهادة جاهزة؟ وقّع بملف <span class="kbd">.p12</span> وبروفايله بدل حساب Apple ID.</p>
+      <h3>شهادات (.p12)</h3>
+      <p>وقّع بملف <span class="kbd">.p12</span> وبروفايله بجانب حساب Apple ID أو بدلاً منه — عند التثبيت يسألك أيّهما.</p>
+    </div>
+    <div class="pick">
+      <h3>أي loopback VPN</h3>
+      <p>Clash Mi بملف BariStore بضغطة من الإعداد أو Options › Loopback VPN. وLocalDevVPN (إن كان مثبتاً) أو أي نفق loopback آخر يعمل.</p>
     </div>
     <div class="pick">
       <h3>بلا سيرفر</h3>
       <p>لا حسابات ولا تحليلات. المفاتيح وملف الاقتران يبقون داخل مجلد a-Shell.</p>
     </div>
     <div class="pick">
-      <h3>واجهة عربية <span class="tag good">جديد</span></h3>
-      <p>المتجر والصفحة بالعربية (RTL) ضمن تسع لغات. يتبع لغة الجهاز، أو تختارها من أول صفحة في الإعداد أو من Options.</p>
+      <h3>واجهة عربية</h3>
+      <p>المتجر والصفحة بالعربية (RTL) ضمن إحدى عشرة لغة. يتبع لغة الجهاز، أو تختارها من أول صفحة في الإعداد أو من Options.</p>
     </div>
     <div class="pick">
       <h3>بلاغات واقتراحات</h3>
@@ -872,6 +901,10 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <span class="when">٦ ديسمبر ٢٠٢٦</span>
       <span class="what">BariStore 1.3.5 <span>— واجهة عربية (RTL) وتسع لغات، وأداء أفضل مع المصادر الكبيرة.</span></span>
     </li>
+    <li class="done">
+      <span class="when">١٢ ديسمبر ٢٠٢٦</span>
+      <span class="what">BariStore 1.4.x <span>— صفحة جديدة، تطبيقات LiveContainer بـJIT، JIT scripts، توقيع بالشهادات، وClash Mi بدل LocalDevVPN الذي أُزيل من App Store.</span></span>
+    </li>
   </ul>
 
   <div class="cmp">
@@ -881,7 +914,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <ul>
         <li>متجر كامل يعمل داخل a-Shell — لا يحتاج Open Minis ولا rootshell.</li>
         <li>لا يحتل أي خانة من الثلاث.</li>
-        <li>نسخة 1.3.5: ناضجة عملياً، وبواجهة عربية، لكن ما زالت تتغير بسرعة.</li>
+        <li>نسخة 1.4.4: ناضجة عملياً، وبواجهة عربية، لكن ما زالت تتغير بسرعة.</li>
       </ul>
       <a class="btn-card" href="#steps" data-open-tab="bari">افتح خطوات الطريقة الحالية ←</a>
     </div>
@@ -921,7 +954,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     <h3>المتطلبات</h3>
     <ul>
       <li><strong>iOS 27 أو أحدث</strong> — على 26 وأقدم يحتاج Zeus Desktop مرة واحدة للاقتران.</li>
-      <li><a href="https://apps.apple.com/app/id1436902243" target="_blank" rel="noopener">iSH Shell</a> + <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> — مجانيان.</li>
+      <li><a href="https://apps.apple.com/app/id1436902243" target="_blank" rel="noopener">iSH Shell</a> + VPN loopback: <a href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noopener">Clash Mi</a> مع ملف BariStore (أو LocalDevVPN إن كان مثبتاً عندك — أُزيل من App Store).</li>
       <li>حساب Apple مجاني، ووضع المطوّر مفعّل، وWi-Fi.</li>
       <li>السماح لـ iSH بـ«الشبكة المحلية» و«الموقع» (يُبقي أداة التثبيت تعمل أثناء الإعدادات).</li>
     </ul>
@@ -934,7 +967,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <button class="copy" type="button">نسخ</button>
     </div>
     <ol class="mini-steps">
-      <li>شغّل <strong>LocalDevVPN</strong> واضغط Connect.</li>
+      <li>شغّل <strong>VPN الـloopback</strong> واضغط Connect (Clash Mi بملف BariStore، أو LocalDevVPN إن كان مثبتاً).</li>
       <li>افتح <strong>iSH</strong>، والصق الأمر واضغط Return.</li>
       <li>سجّل الدخول بحساب Apple داخل أداة التثبيت، وأدخل رمز التحقق.</li>
       <li>أوقف Wi-Fi ثم شغّله عند الطلب، ثم الإعدادات › وضع المطوّر › <strong>Pair with Zeus</strong> وأدخل الرمز.</li>
@@ -979,10 +1012,10 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   </div>
 
   <div class="panel">
-    <h3>التثبيت الأصلي بدون تبديل LocalDevVPN</h3>
+    <h3>التثبيت الأصلي بدون VPN loopback</h3>
     <p style="color:var(--muted); font-size:15.3px">
       iOS يشغّل VPN واحداً فقط. إن كنت تستخدم أداة proxy دائماً، يمكنك تمرير <span class="kbd">10.7.0.1</span>
-      (عنوان الآيفون المحلي) داخل نفق الأداة وإرجاعه إلى الجهاز نفسه، فتعمل مع iPadn بلا LocalDevVPN.
+      (عنوان الآيفون المحلي) داخل نفق الأداة وإرجاعه إلى الجهاز نفسه، فتعمل مع iPadn بلا LocalDevVPN أو أي VPN loopback.
     </p>
     <div class="table-wrap">
       <table>
@@ -1005,7 +1038,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <summary>ملاحظات قبل التجربة</summary>
       <div class="inner">
         <p>أسماء الخيارات تختلف بين إصدارات الأدوات — إن لم تجد الخيار، راجع إصدارك بدل تطبيق إعداد لا تعرفه.</p>
-        <p>أوقف «include-all-networks» إن كان مفعّلاً، وقد يسبب IPv6 تعارضاً. على الشبكة الخلوية قد يفشل الفحص — ارجع لـ Wi-Fi أو لـ LocalDevVPN.</p>
+        <p>أوقف «include-all-networks» إن كان مفعّلاً، وقد يسبب IPv6 تعارضاً. على الشبكة الخلوية قد يفشل الفحص — ارجع لـ Wi-Fi أو لـ VPN loopback (LocalDevVPN إن كان مثبتاً، أو Clash Mi مع ملف BariStore).</p>
         <p>الاقتران ما زال مطلوباً مرة واحدة: على iOS 27 برمز من ٦ أرقام داخل الجهاز، وعلى 17.4–26 بملف RPPairing من كمبيوتر.</p>
         <p>لا تستورد وحدات/ملفات إعداد جاهزة من مصادر مجهولة — عدّل إعدادك بنفسك.</p>
       </div>
@@ -1048,6 +1081,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <li>الترخيص: <a href="https://github.com/mengangs/ipadn/blob/main/LICENSE" target="_blank" rel="noopener">GPL-2.0</a></li>
       <li>قناة المطور: <a href="https://t.me/ipadn_official" target="_blank" rel="noopener">t.me/ipadn_official</a></li>
       <li>النسخ الحديثة والدعم: <a href="https://afdian.com/a/mengangs" target="_blank" rel="noopener">afdian.com/a/mengangs</a> · <a href="https://t.me/ipadn_bot" target="_blank" rel="noopener">@ipadn_bot</a></li>
+      <li><strong>تحذير:</strong> موقع <span class="kbd">ipadn.cn</span> غير رسمي — المطور ينفي صلته به في المستودع.</li>
     </ul>
   </div>
 </section>
@@ -1064,7 +1098,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <li><strong>التجديد التلقائي</strong> يحتاج اتصال شبكة دورياً، وليس إعفاءً دائماً من التوقيع.</li>
       <li><strong>حساب مطوّر مدفوع</strong> يُلغي هذه الحدود (سنة كاملة لكل توقيع).</li>
     </ul>
-    <p class="note">تذكير: iOS يشغّل VPN واحداً فقط؛ أثناء الاقتران والتثبيت والتجديد يجب أن يكون LocalDevVPN هو المتصل.</p>
+    <p class="note">تذكير: iOS يشغّل VPN واحداً فقط؛ أثناء الاقتران والتثبيت والتجديد يجب أن يكون VPN الـloopback هو المتصل (Clash Mi بملف BariStore، أو LocalDevVPN إن كان مثبتاً عندك).</p>
   </div>
 </section>
 
@@ -1094,11 +1128,19 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
   <div class="faq">
     <details>
       <summary>هل BariStore عربي؟</summary>
-      <div class="a">نعم، منذ الإصدار 1.3.4: الواجهة والصفحة بالعربية (RTL) ضمن تسع لغات. يتبع لغة الجهاز تلقائياً، ويمكنك اختيار العربية من أول صفحة في الإعداد أو من Options.</div>
+      <div class="a">نعم، منذ الإصدار 1.3.4: الواجهة والصفحة بالعربية (RTL) ضمن إحدى عشرة لغة. يتبع لغة الجهاز تلقائياً، ويمكنك اختيار العربية من أول صفحة في الإعداد أو من Options.</div>
     </details>
     <details>
-      <summary>ما الجديد في 1.3.5؟</summary>
-      <div class="a">أداء أفضل مع المصادر الكبيرة (بلا تعليق)، واستبعاد شرائح 32-bit غير المستخدمة. وقبله في 1.3.4: تسع لغات، قسم Help، خيار «Use main profile» لتوقيع الإضافات، وواجهة أسرع.</div>
+      <summary>ما الجديد في 1.4.4؟</summary>
+      <div class="a">صفحة جديدة بتصميم iOS، تطبيقات LiveContainer بـJIT بضغطة، JIT scripts بصيغة .js، أي loopback VPN (Clash Mi بملف جاهز)، توقيع بشهادة .p12 بجانب Apple ID أو بدلاً منه، تصدير الشهادة كملف .bscert بين الأجهزة، مصدر BariStore الرسمي يُبنى كل ساعة، تحديث الكل، وأخبار من مصادرك. وفي 1.4.4: إذا رفضت أبل الجلسة المحفوظة يطلب تسجيل الدخول من جديد ويجرّب خوادم anisette بديلة.</div>
+    </details>
+    <details>
+      <summary>LocalDevVPN لم يعد في App Store — وش أسوي؟</summary>
+      <div class="a">أُزيل من المتجر (لذلك لا يوجد رابط تحميل له هنا). إن كان مثبتاً عندك من قبل فيستمر بالعمل. للجديد: نزّل <a href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noopener">Clash Mi</a>، وأضف ملف loopback من <a href="https://barismd.github.io/BariStore/#loopback" target="_blank" rel="noopener">صفحة BariStore</a> (Add to Clash Mi، أو Add Profile Link بالرابط <span class="kbd">barismd.github.io/BariStore/loopback.yaml</span>)، ثم Connect. أي VPN loopback آخر يعمل كذلك.</div>
+    </details>
+    <details>
+      <summary>هل أقدر أوقّع بشهادة بدل حساب Apple ID؟</summary>
+      <div class="a">نعم، BariStore 1.4+ يقبل ملف <span class="kbd">.p12</span> مع بروفايله بجانب حساب Apple ID أو بدلاً منه؛ وعند التثبيت يسألك أيّهما. ويمكنك تصدير الشهادة كملف <span class="kbd">.bscert</span> ونقلها لجهاز آخر بنفس الحساب. لا تشارك شهادتك مع أحد.</div>
     </details>
     <details>
       <summary>هل أحتاج Open Minis أو rootshell؟</summary>
@@ -1106,7 +1148,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
     </details>
     <details>
       <summary>أنا على BariStore في rootshell — هل يتوقف؟</summary>
-      <div class="a">لا، يستمر بالعمل والتحديث إلى 1.2.4. لكن التثبيت الجديد صار من a-Shell فقط، وفيه خيار <strong>Switch to a-Shell</strong> ينقل كل شيء بملف مشفّر.</div>
+      <div class="a">يستمر بالعمل كما هو، لكن BariStore 1.4.3 توقّف عن إصدار نسخ جديدة لـ Open Minis وrootshell؛ آخر نسخة 1.2.4 في rootshell (و1.1.3 في Minis). التثبيت الجديد صار من a-Shell فقط، وفي القديم خيار <strong>Switch to a-Shell</strong> ينقل كل شيء بملف مشفّر.</div>
     </details>
     <details>
       <summary>هل أحتاج جيلبريك أو كمبيوتر؟</summary>
@@ -1155,8 +1197,9 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       <li>BariStore (الموقع): <a href="https://barismd.github.io/BariStore/" target="_blank" rel="noopener">barismd.github.io/BariStore</a></li>
       <li>BariStore (الكود): <a href="https://github.com/barismd/BariStore" target="_blank" rel="noopener">github.com/barismd/BariStore</a></li>
       <li>الانتقال من Minis/rootshell: <a href="https://github.com/barismd/BariStore/blob/main/docs/switching.md" target="_blank" rel="noopener">docs/switching.md</a></li>
+      <li>اختصارات BariStore: <a href="https://github.com/barismd/BariStore/blob/main/docs/shortcut.md" target="_blank" rel="noopener">docs/shortcut.md</a></li>
       <li>a-Shell: <a href="https://apps.apple.com/app/id1473805438" target="_blank" rel="noopener">App Store</a> · <a href="https://apps.apple.com/app/id1543537943" target="_blank" rel="noopener">a-Shell mini</a></li>
-      <li>LocalDevVPN: <a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">App Store</a></li>
+      <li>Clash Mi (VPN loopback): <a href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noopener">App Store</a> · <a href="https://barismd.github.io/BariStore/#loopback" target="_blank" rel="noopener">ملف loopback من BariStore</a></li>
       <li>iSH: <a href="https://apps.apple.com/app/id1436902243" target="_blank" rel="noopener">App Store</a> · <a href="https://github.com/ish-app/ish" target="_blank" rel="noopener">GitHub</a></li>
       <li>Zeus (بديل): <a href="https://getzeus.app/ar/" target="_blank" rel="noopener">getzeus.app</a> · <a href="https://getzeus.app/ar/news/install-with-ish/" target="_blank" rel="noopener">طريقة iSH</a></li>
       <li>SideInstaller (الطريقة القديمة): <a href="https://sideinstaller.net/install.html" target="_blank" rel="noopener">sideinstaller.net</a></li>
@@ -1187,7 +1230,7 @@ footer .fine{margin-block-start:18px; font-size:12.8px; color:var(--muted); opac
       </nav>
     </div>
     <p class="fine">
-      آخر مراجعة: ٦ ديسمبر ٢٠٢٦ · يطابق BariStore 1.3.5 وa-Shell 2.4.0 · استخدم Apple ID فرعياً دائماً ·
+      آخر مراجعة: ١٥ ديسمبر ٢٠٢٦ · يطابق BariStore 1.4.4 وa-Shell 2.4.0 · استخدم Apple ID فرعياً دائماً ·
       <a class="foot-name" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener" aria-label="Abdullah on Telegram">Abdullah</a>
     </p>
   </div>
